@@ -15,14 +15,14 @@ export const DEFAULTS = { pay: '4500', s: 'avg', a: {} }
 export const SOURCES = {
   ...PAY_SOURCES,
   oneperson: { label: '국가데이터처, 2025 통계로 보는 1인가구 (2024년 1인 가구 월평균 소비지출 비목별)', url: 'https://mods.go.kr/board.es?act=view&bid=10820&list_no=442130&mid=a10301010000' },
-  rent: { label: '파이낸셜뉴스, 다방여지도 2026년 9월 서울 원룸 평균 월세 71만 원 (보증금 1,000만 원 기준)', url: 'https://www.fnnews.com/news/202610221026238642' },
+  rent: { label: '한국경제, 다방여지도 2026년 10월 서울 원룸 평균 월세 70만 원 (보증금 1,000만 원 기준)', url: 'https://www.hankyung.com/article/2026112610986' },
   minliving: { label: '인천광역시, 2026년 1인 가구 생계급여 지급기준 820,556원 (기준 중위소득 32%)', url: 'https://www.incheon.go.kr/welfare/WE010101' },
   ramen: { label: 'SBS Biz, 신라면 봉지 1개 1천 원', url: 'https://biz.sbs.co.kr/amp/article/20000284952' },
   ramen2: { label: '뉴시스, 농심 2026년 8월 가격 인상에서 신라면 등 봉지라면은 제외', url: 'https://www.newsis.com/view/NISX20260724_0003721857' },
   mvno: { label: '글래스월렛, 2026년 알뜰폰 데이터 100GB 요금제 월 1만 7천~2만 1천 원 (가운데 값 1만 9천 원)', url: 'https://glasswallet.com/blog/budget-phone-plan-comparison-guide' },
   bike: { label: '서울시, 공공자전거 따릉이 365일 정기권(1시간) 30,000원', url: 'https://news.seoul.go.kr/traffic/?p=33719' },
   haircut: { label: '한국경제, 한국소비자원 참가격 서울 성인 여성 커트 평균 23,692원 (2025년 8월)', url: 'https://www.hankyung.com/article/2025092321417' },
-  jeonserate: { label: '한국은행, 2026년 9월 예금은행 전세자금대출 금리 연 4.57% (신규취급액 기준, 파이낸셜뉴스 보도)', url: 'https://www.fnnews.com/news/202610291202476646' },
+  jeonserate: { label: '한국은행, 2026년 10월 예금은행 전세자금대출 금리 연 4.63% (신규취급액 기준, 디지털타임스 보도)', url: 'https://www.dt.co.kr/article/12097119' },
   minliving27: { label: '뉴시스, 2027년 기준 중위소득과 급여별 선정기준 (중앙생활보장위원회 의결)', url: 'https://www.newsis.com/view/NISX20260728_0003726406' },
 }
 
@@ -44,7 +44,7 @@ export const CATEGORIES = [
 ]
 
 export const AVG_TOTAL = 1689000 // 통계표의 합계 (비목을 더하면 반올림 때문에 1,690,000)
-export const SEOUL_RENT = 710000
+export const SEOUL_RENT = 700000
 export const MIN_LIVING = 820556 // 2026년 1인 가구 생계급여 지급기준 = 최저보장수준
 export const MIN_LIVING_2027 = 875533
 
@@ -56,7 +56,7 @@ export const GROUPS = [
 
 export const STYLES = [
   { id: 'avg', label: '1인 가구 평균', note: '월 169만' },
-  { id: 'seoul', label: '서울 원룸 자취', note: '월세 71만' },
+  { id: 'seoul', label: '서울 원룸 자취', note: '월세 70만' },
   { id: 'min', label: '최소 생활', note: '월 82만' },
 ]
 
@@ -296,7 +296,7 @@ export const FAQ = [
   },
   {
     q: '서울 원룸 자취는 무엇이 다른가요?',
-    a: '1인 가구 평균의 집 항목(주거·수도·광열 31만 1천 원) 대신 다방이 국토교통부 실거래가로 낸 2026년 9월 서울 원룸 평균 월세 71만 원(보증금 1,000만 원 기준)을 넣었어요. 관리비와 전기·가스 요금은 들어 있지 않아서 실제로는 조금 더 들 수 있어요.',
+    a: '1인 가구 평균의 집 항목(주거·수도·광열 31만 1천 원) 대신 다방이 국토교통부 실거래가로 낸 2026년 10월 서울 원룸 평균 월세 70만 원(보증금 1,000만 원 기준)을 넣었어요. 관리비와 전기·가스 요금은 들어 있지 않아서 실제로는 조금 더 들 수 있어요.',
   },
   {
     q: '최소 생활은 무엇을 기준으로 했나요?',

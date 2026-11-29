@@ -32,7 +32,7 @@ export const SORTS = [
 ]
 
 export const ROOM_MAX = 33 // 원룸: 전용(단독다가구는 계약) 면적 33㎡ 이하
-export const JEONSE_RATE = 0.0457 // 2026년 9월 예금은행 전세자금대출 금리
+export const JEONSE_RATE = 0.0463 // 2026년 10월 예금은행 전세자금대출 금리
 export const WORKDAYS = (52 * 5) / 12 // 한 달 출근일 (주 5일 × 52주 ÷ 12 = 21.7일)
 export const DEFAULT_STATION = '강남'
 
@@ -41,7 +41,7 @@ export const DEFAULTS = { k: 'wolse', t: 'room', d: '1000', st: '', o: 'near' }
 export const SOURCES = {
   rent: { label: '국토교통부, 아파트·연립다세대·오피스텔·단독다가구 전월세 실거래가 자료 (공공데이터포털)', url: 'https://www.data.go.kr/data/15126474/openapi.do' },
   station: { label: '국가철도공단, 전국도시철도역사정보표준데이터 (공공데이터포털)', url: 'https://www.data.go.kr/data/15013205/standard.do' },
-  rate: { label: '한국은행, 2026년 9월 예금은행 전세자금대출 금리 연 4.57% (신규취급액 기준, 파이낸셜뉴스 보도)', url: 'https://www.fnnews.com/news/202610291202476646' },
+  rate: { label: '한국은행, 2026년 10월 예금은행 전세자금대출 금리 연 4.63% (신규취급액 기준, 디지털타임스 보도)', url: 'https://www.dt.co.kr/article/12097119' },
   route: { label: '카카오맵 도보·대중교통 경로 조회', url: 'https://developers.kakao.com/docs/ko/kakaomap/rest-api' },
 }
 
@@ -251,7 +251,7 @@ export const FAQ = [
   },
   {
     q: '한 달 집값은 어떻게 계산하나요?',
-    a: '월세에 보증금 이자를 더했어요. 보증금은 전세대출로 빌렸다고 치고 2026년 9월 예금은행 전세자금대출 금리 연 4.57%로 한 달 이자를 셌어요. 전세는 보증금 이자만, 월세는 월세와 보증금 이자를 합친 금액이에요. 관리비와 공과금은 들어 있지 않아요.',
+    a: '월세에 보증금 이자를 더했어요. 보증금은 전세대출로 빌렸다고 치고 2026년 10월 예금은행 전세자금대출 금리 연 4.63%로 한 달 이자를 셌어요. 전세는 보증금 이자만, 월세는 월세와 보증금 이자를 합친 금액이에요. 관리비와 공과금은 들어 있지 않아요.',
   },
   {
     q: '역까지 거리와 출퇴근 시간은 어떻게 구하나요?',
