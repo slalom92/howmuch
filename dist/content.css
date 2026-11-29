@@ -573,31 +573,266 @@ a:hover {
   text-align: right;
 }
 
-/* ---------- 이번 주 돈 뉴스 목록 (/news/) ---------- */
+/* ---------- 오늘의 돈 뉴스 목록 (/news/) ----------
+   달마다 section.news-month 하나, 안에 ol.news-list. 한 줄 = 날짜 칸 + (분야 태그, 제목, 한 줄 요약).
+   맨 위 글(li.is-latest)만 크게 보여 주고, 나머지는 짧게 줄여 훑어보기 쉽게 한다.
+   목록은 scripts/build-news.mjs 가 data/news.json 으로 만든다 (/news/ 는 최근 두 달, 지난 달은 /news/archive/YYYY-MM/). */
+.doc .news-filter {
+  display: flex;
+  gap: 6px;
+  margin: 0 -4px 8px;
+  padding: 2px 4px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.doc .news-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.doc .news-filter[hidden] {
+  display: none;
+}
+
+.doc .news-filter button {
+  flex: none;
+  padding: 6px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.doc .news-filter button:hover {
+  border-color: var(--seal);
+  color: var(--ink);
+}
+
+.doc .news-filter button[aria-pressed='true'] {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: var(--on-seal, #fff);
+  font-weight: 600;
+}
+
+.doc .news-filter button:focus-visible {
+  outline: 3px solid var(--seal);
+  outline-offset: 2px;
+}
+
+.doc .news-month h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 32px 0 4px;
+  font-size: 17px;
+}
+
+.doc .news-month:first-of-type h2 {
+  margin-top: 16px;
+}
+
+.doc .news-month__count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .doc .news-list {
-  margin: 12px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--rule);
 }
 
 .doc .news-list li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  max-width: none;
   margin: 0;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.doc .news-list li[hidden] {
+  display: none;
+}
+
+.doc .news-list time {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.doc .news-list time small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.doc .news-tag {
+  display: inline-block;
+  margin: 0 6px 0 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--seal-tint, rgba(240, 98, 63, 0.12));
+  color: var(--seal-ink, var(--seal));
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: 2px;
 }
 
 .doc .news-list a {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.45;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.doc .news-list a:hover {
+  color: var(--seal-ink, var(--seal));
+  text-decoration: underline;
 }
 
 .doc .news-list p {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
+  max-width: none;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 가장 새 글: 크게, 요약은 다 보이게 */
+.doc .news-list li.is-latest:not([hidden]) {
+  margin: 8px 0 4px;
+  padding: 16px 16px 16px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--paper-tint, #f7f8fa);
+}
+
+.doc .news-list li.is-latest time {
+  color: var(--seal-ink, var(--seal));
+}
+
+.doc .news-list li.is-latest a {
+  font-size: 18px;
+}
+
+.doc .news-list li.is-latest p {
+  white-space: normal;
   font-size: 14px;
+}
+
+.doc .news-list li.is-latest + li {
+  border-top: 0;
+}
+
+@media (max-width: 640px) {
+  .doc .news-list li {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .doc .news-list time {
+    font-size: 14px;
+  }
+  .doc .news-list a {
+    font-size: 15px;
+  }
+  .doc .news-list li.is-latest a {
+    font-size: 17px;
+  }
+}
+
+/* 달별로 모아 보기 (목록 아래) */
+.doc .news-archive h2 {
+  margin: 36px 0 10px;
+  font-size: 17px;
+}
+
+.doc .news-archive ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc .news-archive li {
+  margin: 0;
+}
+
+.doc .news-archive a {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.doc .news-archive a span {
+  margin-left: 2px;
+  font-weight: 500;
   color: var(--muted);
 }
+
+.doc .news-archive a:hover {
+  border-color: var(--seal);
+}
+
+.doc .news-archive a[aria-current='page'] {
+  border-color: var(--seal);
+  background: var(--seal-tint, rgba(240, 98, 63, 0.12));
+}
+
+/* 보관 페이지 아래 이전·다음 달 */
+.doc .news-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.doc .news-pager a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.doc .news-pager a:hover {
+  color: var(--seal-ink, var(--seal));
+  text-decoration: underline;
+}
+
+.doc .news-pager a[rel='next'] {
+  justify-self: end;
+}
+
+.doc .news-pager > :nth-child(2) {
+  color: var(--muted);
+}
+
 
 /* 쿠팡 파트너스 (partners.js 가 배너 id가 있을 때만 넣는다) */
 .doc .partners-note {
