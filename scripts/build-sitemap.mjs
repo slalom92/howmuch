@@ -33,6 +33,7 @@ const PAGES = [
   { url: '/car/', files: ['car/index.html', 'src/pages/car'] },
   { url: '/subscription/', files: ['subscription/index.html', 'src/pages/subscription', 'src/pages/car/cars.js'] },
   { url: '/guess/', files: ['guess/index.html', 'src/pages/guess'] },
+  { url: '/money-test/', files: ['money-test/index.html', 'src/pages/money-test'] },
 ]
 
 // 채널 페이지는 서버(api/page.js)가 그린다

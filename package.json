@@ -11,6 +11,7 @@
     "apt": "node scripts/build-apt.mjs",
     "commute": "node scripts/build-commute.mjs",
     "guess": "node scripts/build-guess.mjs",
+    "money-test": "node scripts/build-money-test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
