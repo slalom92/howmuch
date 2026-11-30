@@ -6,6 +6,7 @@ import { BrandMark } from '../../components/Art.jsx'
 import SiteMenu from '../../components/SiteMenu.jsx'
 import FooterLinks from '../../components/FooterLinks.jsx'
 import SocialLinks from '../../components/Social.jsx'
+import FloatingSwitch from '../../components/FloatingSwitch.jsx'
 import HeroArt from '../../components/HeroArt.jsx'
 import { track } from '../../lib/analytics.js'
 import { GUESS } from '../../lib/menu.js'
@@ -363,6 +364,7 @@ export default function GuessApp() {
         <SocialLinks />
         <p>문제의 가격은 돈미터 계산기가 공공데이터와 언론 보도에서 옮겨 정리한 자료예요. 정답은 그 자료 기준이고, 실제 거래가와 요금은 시점과 조건에 따라 달라요. 상품이나 보상은 없어요.</p>
       </footer>
+      <FloatingSwitch current={GUESS} hidden={!done} />
       <AdSlot variant="anchor" slot={SLOTS.anchor} />
     </div>
   )

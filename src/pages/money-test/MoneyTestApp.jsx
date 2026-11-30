@@ -6,6 +6,7 @@ import { BrandMark } from '../../components/Art.jsx'
 import SiteMenu from '../../components/SiteMenu.jsx'
 import FooterLinks from '../../components/FooterLinks.jsx'
 import SocialLinks from '../../components/Social.jsx'
+import FloatingSwitch from '../../components/FloatingSwitch.jsx'
 import HeroArt from '../../components/HeroArt.jsx'
 import { track } from '../../lib/analytics.js'
 import { MONEY_TEST } from '../../lib/menu.js'
@@ -345,6 +346,7 @@ export default function MoneyTestApp() {
         <SocialLinks />
         <p>돈 성향 테스트는 재미로 보는 콘텐츠예요. 심리 검사나 재무 상담이 아니고, 답과 결과는 돈미터 서버에 저장하지 않아요.</p>
       </footer>
+      <FloatingSwitch current={MONEY_TEST} hidden={stage !== 'result'} />
       <AdSlot variant="anchor" slot={SLOTS.anchor} />
     </div>
   )

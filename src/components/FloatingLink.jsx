@@ -174,3 +174,28 @@ export function SubscriptionIcon() {
     </svg>
   )
 }
+
+// 이거 얼마게?: 가격표 상자 + 물음표 동전
+export function GuessIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M4 9.5l11-5.5 13 6.5-11 5.5z" strokeWidth="2" strokeLinejoin="round" style={{ fill: 'var(--paper)', stroke: 'var(--seal)' }} />
+      <path d="M4 9.5v4.8l13 6.5 11-5.5v-4.8" fill="none" strokeWidth="2" strokeLinejoin="round" style={{ stroke: 'var(--seal)' }} />
+      <circle cx="23" cy="23" r="6.5" strokeWidth="1.8" style={{ fill: 'var(--seal-tint)', stroke: 'var(--seal)' }} />
+      <path d="M20.9 21.4a2.2 2.2 0 1 1 3 2.1c-.6.3-.9.7-.9 1.3v.4" fill="none" strokeWidth="1.6" strokeLinecap="round" style={{ stroke: 'var(--seal)' }} />
+      <circle cx="23" cy="27.3" r=".9" style={{ fill: 'var(--seal)' }} />
+    </svg>
+  )
+}
+
+// 돈 성향 테스트: 문항지 + 동전
+export function MoneyTestIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect x="5" y="4" width="18" height="24" rx="3" strokeWidth="2" style={{ fill: 'var(--paper)', stroke: 'var(--seal)' }} />
+      <path d="M9.5 10.5h9M9.5 15h6" fill="none" strokeWidth="2" strokeLinecap="round" style={{ stroke: 'var(--seal)' }} />
+      <circle cx="22.5" cy="22" r="6.5" strokeWidth="1.8" style={{ fill: 'var(--seal-tint)', stroke: 'var(--seal)' }} />
+      <path d="M22.5 18.6v6.8M24.6 19.9c-.5-.6-1.2-.9-2.1-.9-1.2 0-2 .6-2 1.5 0 2 4.3 1 4.3 3.1 0 .9-.9 1.6-2.2 1.6-.9 0-1.8-.4-2.3-1" fill="none" strokeWidth="1.4" strokeLinecap="round" style={{ stroke: 'var(--seal)' }} />
+    </svg>
+  )
+}
