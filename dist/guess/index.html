@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 색 테마: 화면이 그려지기 전에 정해야 색이 번쩍이지 않는다 -->
+    <script src="/theme.js"></script>
+    <script src="/partners.js"></script>
+    <link rel="stylesheet" href="/themes.css" />
+    <title>이거 얼마게? – 아파트·중고차·연봉 가격 맞히기 하루 5문제 | 돈미터</title>
+    <meta name="description" content="잠실 아파트 실거래가, 그랜저 중고 시세, 프로야구 선수 연봉, 골프 상금, 넷플릭스 요금까지. 하루 5문제, 보기 4개 중 진짜 가격을 골라 보세요. 매일 0시 새 문제, 연속 기록과 칭호, 🟩🟨🟥 결과 공유." />
+    <meta name="keywords" content="이거 얼마게, 가격 맞히기, 가격 맞추기 게임, 가격 퀴즈, 돈 퀴즈, 데일리 퀴즈, 아파트 실거래가 퀴즈, 중고차 시세 맞히기, 프로야구 연봉 퀴즈, 골프 상금 퀴즈, 구독료 퀴즈, 경제 상식 퀴즈, 워들 한국어" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://donmeter.com/guess/" />
+    <meta name="theme-color" content="#e7ebf0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="돈미터" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://donmeter.com/guess/" />
+    <meta property="og:title" content="오늘의 가격 5문제, 몇 개 맞힐 수 있어? | 돈미터 이거 얼마게?" />
+    <meta property="og:description" content="아파트, 중고차, 야구 연봉, 골프 상금, 구독료. 보기 4개 중 진짜 가격을 고르고 친구와 점수를 겨뤄 보세요." />
+    <meta property="og:image" content="https://donmeter.com/og/home-v3.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="오늘의 가격 5문제, 몇 개 맞힐 수 있어? | 돈미터 이거 얼마게?" />
+    <meta name="twitter:description" content="아파트, 중고차, 야구 연봉, 골프 상금, 구독료. 보기 4개 중 진짜 가격을 고르고 친구와 점수를 겨뤄 보세요." />
+    <meta name="twitter:image" content="https://donmeter.com/og/home-v3.png" />
+    <!-- FAQ 문구는 src/pages/guess/GuessGuide.jsx 의 FAQ 와 같게 유지한다 -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://donmeter.com/guess/#app",
+      "name": "이거 얼마게? – 돈미터",
+      "url": "https://donmeter.com/guess/",
+      "description": "아파트 실거래가, 중고차 시세, 프로야구 연봉, 골프 상금, 구독료 중 하루 5문제가 나오고 보기 4개 중 진짜 가격을 고르는 무료 가격 맞히기 게임입니다. 매일 한국 시간 0시에 새 문제로 바뀌고, 연속 기록과 칭호가 브라우저에 쌓입니다.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "isPartOf": {
+        "@id": "https://donmeter.com/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "정답 가격은 어디서 가져왔나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "돈미터 다른 계산기가 이미 출처를 달아 정리한 자료만 써요. 아파트는 국토교통부 실거래가(전용 84㎡ 최근 1년 가중 중간값), 중고차는 엔카 중고차 시세 보도, 야구 연봉은 KBO·구단 발표 보도, 골프 상금은 시즌 결산 보도, 구독료는 서비스 공식 요금표예요. 문제마다 정답 아래에 기준을 적어 두었어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "하루에 몇 문제를 풀 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "하루 5문제예요. 아파트, 중고차, 야구 연봉, 골프 상금, 구독료에서 한 문제씩 나오고, 한국 시간 0시에 새 문제로 바뀌어요. 같은 날에는 누구나 같은 문제와 같은 보기를 받아서 친구와 점수를 겨룰 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "🟩🟨🟥는 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "🟩는 정답, 🟨는 정답은 아니지만 고른 값이 정답과 30% 안으로 가까웠다는 뜻, 🟥는 그보다 많이 빗나갔다는 뜻이에요. 공유할 때는 이 칸만 보내고 정답은 보내지 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상품이나 포인트를 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 돈미터는 상품, 포인트, 현금성 보상을 주지 않아요. 매일 푼 기록으로 연속 기록이 쌓이고, 카테고리마다 맞힌 문제 수로 칭호(새내기, 감별사, 고수, 고인물)가 올라가요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기록은 어디에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지금 쓰는 브라우저 안(localStorage)에만 저장돼요. 로그인이나 개인정보를 받지 않고, 돈미터 서버에도 보내지 않아요. 그래서 다른 기기나 다른 브라우저에서는 기록이 이어지지 않고, 방문 기록을 지우면 기록도 사라져요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "하루를 건너뛰면 연속 기록은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "어제 문제를 다 풀지 않았다면 오늘부터 다시 1일이 돼요. 최고 연속 기록은 그대로 남아요."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin />
+    <script src="/ga.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956832994874539"
+     crossorigin="anonymous"></script>
+    <script type="module" crossorigin src="/assets/guess-x7UqD4rw.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/design-DY9mj6uu.js">
+    <link rel="modulepreload" crossorigin href="/assets/sting-D5nzwggz.js">
+    <link rel="modulepreload" crossorigin href="/assets/cars-BlKu4KU_.js">
+    <link rel="modulepreload" crossorigin href="/assets/kbo-BiRuyV7u.js">
+    <link rel="modulepreload" crossorigin href="/assets/golf-Y_CvTR4V.js">
+    <link rel="modulepreload" crossorigin href="/assets/klpga-rh6Cewz0.js">
+    <link rel="modulepreload" crossorigin href="/assets/kpga-QjeD04u0.js">
+    <link rel="modulepreload" crossorigin href="/assets/fx-BXPYGmCo.js">
+    <link rel="modulepreload" crossorigin href="/assets/pga-CTUWbHFn.js">
+    <link rel="modulepreload" crossorigin href="/assets/lpga-B8GF3avw.js">
+    <link rel="modulepreload" crossorigin href="/assets/subscription-iPlKxU8p.js">
+    <link rel="stylesheet" crossorigin href="/assets/design-ByJx8oMM.css">
+    <link rel="stylesheet" crossorigin href="/assets/kbo-CvDvVCOv.css">
+    <link rel="stylesheet" crossorigin href="/assets/apt-v4IdfZeQ.css">
+    <link rel="stylesheet" crossorigin href="/assets/car-N3GFQ2hO.css">
+    <link rel="stylesheet" crossorigin href="/assets/guess-B_LLGtMD.css">
+  </head>
+  <body>
+    <div id="root"><!--prerender--><div class="page"><header class="masthead"><a class="brand" href="/"><svg class="brand-mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111827" stroke="#fff" stroke-opacity=".18" stroke-width="2"></rect><g fill="none" stroke-width="8"><path d="M12 42 A20 20 0 0 1 21.6 24.9" stroke="#22C55E"></path><path d="M23.4 23.9 A20 20 0 0 1 40.6 23.9" stroke="#FACC15"></path><path d="M42.4 24.9 A20 20 0 0 1 52 42" stroke="#EF4444"></path></g><line x1="32" y1="42" x2="47" y2="33.5" stroke="#fff" stroke-width="5" stroke-linecap="round"></line><circle cx="32" cy="42" r="5.5" fill="#fff"></circle></svg>돈미터</a><nav class="topnav" aria-label="주요 메뉴"><a class="navlink" href="/news/">오늘의 돈 뉴스</a><details class="site-menu"><summary class="site-menu__btn" aria-label="메뉴 열기"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"></path></svg>메뉴</summary><div class="site-menu__list"><a class="site-menu__home" href="/">돈미터 홈</a><p class="site-menu__head">내 돈으로 재기</p><ul class="site-menu__mine"><li><a href="/jonber/"><strong>월급 분당 계산기</strong><span>내 시급으로 커피·치킨은 몇 분</span></a></li><li><a href="/survive/"><strong>존버 계산기</strong><span>월급 한 번으로 며칠 버틸까</span></a></li><li><a href="/car/"><strong>자차 계산기</strong><span>내 연봉에 맞는 차와 3년 감가</span></a></li><li><a href="/subscription/"><strong>월 구독료 계산기</strong><span>구독료는 월급의 몇 %일까</span></a></li><li><a href="/apt/"><strong>연봉 모아 집 사기</strong><span>몇 년 모으면 이 아파트</span></a></li><li><a href="/commute/"><strong>직주근접 계산기</strong><span>역 근처 월세와 출퇴근 시간</span></a></li><li><a href="/wedding-gift/"><strong>축의금 계산기</strong><span>관계별로 얼마 낼까</span></a></li></ul><p class="site-menu__head">남의 돈 엿보기</p><ul class="site-menu__grid"><li><a href="/youtuber/">유튜버 수익</a></li><li><a href="/kbo/">프로야구 연봉</a></li><li><a href="/guess/" aria-current="page">이거 얼마게? 퀴즈</a></li><li><a href="/money-test/">돈 성향 테스트</a></li></ul><div class="site-menu__golf"><span>골프 상금</span><a href="/klpga/" title="여자골프 선수 상금" aria-label="여자골프 선수 상금">KLPGA</a><a href="/kpga/" title="남자골프 선수 상금" aria-label="남자골프 선수 상금">KPGA</a><a href="/pga/" title="PGA 선수 상금" aria-label="PGA 선수 상금">PGA</a><a href="/lpga/" title="LPGA 선수 상금" aria-label="LPGA 선수 상금">LPGA</a></div><p class="site-menu__head">읽을거리</p><ul class="site-menu__grid"><li><a href="/news/">오늘의 돈 뉴스</a></li><li><a href="/guide/">돈 가이드</a></li><li><a href="/ranking/">많이 찾는 순위</a></li><li><a href="/channel/">유튜버별 수익</a></li></ul><ul class="site-menu__help"><li><a href="/how/">계산 방법</a></li><li><a href="/faq/">자주 묻는 질문</a></li><li><a href="/about/">사이트 소개</a></li></ul></div></details><button type="button" class="theme-pick__toggle" data-theme-toggle="true" aria-expanded="false" aria-controls="theme-menu" aria-label="화면 색 바꾸기"><span class="theme-pick__dot" aria-hidden="true"></span>테마</button></nav></header><main class="main gs-main"><section class="hero gs-hero"><div class="hero__text"><p class="hero__kicker">매일 0시에 새 문제</p><h1 class="hero__title">이거 얼마게?</h1><p class="hero__lede">아파트, 중고차, 야구 연봉, 골프 상금, 구독료. 하루 5문제, 보기 4개 중 진짜 가격을 골라 보세요. 매일 풀면 연속 기록과 칭호가 쌓여요.</p></div><svg class="hero-art " viewBox="0 0 360 230" aria-hidden="true" focusable="false"><defs><radialGradient id="ha-home-bg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ffe3da"></stop><stop offset="1" stop-color="#ffe3da" stop-opacity="0"></stop></radialGradient><linearGradient id="ha-home-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9b83"></stop><stop offset="1" stop-color="#f26b4f"></stop></linearGradient><linearGradient id="ha-home-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e09d1c"></stop><stop offset="0.45" stop-color="#f8c443"></stop><stop offset="1" stop-color="#e09d1c"></stop></linearGradient><linearGradient id="ha-home-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#f3eee9"></stop></linearGradient></defs><circle cx="186" cy="112" r="108" fill="url(#ha-home-bg)"></circle><g transform="translate(138 22) rotate(-4)"><ellipse cx="50" cy="92" rx="50" ry="6" fill="#28344e" opacity="0.09"></ellipse><rect width="100" height="86" rx="10" fill="url(#ha-home-paper)"></rect><rect x="14" y="61" width="11" height="11" rx="2" fill="#ffe2d9"></rect><rect x="32" y="50" width="11" height="22" rx="2" fill="#ffe2d9"></rect><rect x="50" y="39" width="11" height="33" rx="2" fill="#ffe2d9"></rect><rect x="68" y="28" width="11" height="44" rx="2" fill="#ffe2d9"></rect><path d="M12 64 L32 52 L48 56 L74 28" fill="none" stroke="#f26b4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M64 26 L77 25 L75 38" fill="none" stroke="#f26b4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g><g transform="translate(70 104) scale(0.5)"><ellipse cx="60" cy="96" rx="68" ry="8" fill="#28344e" opacity="0.09"></ellipse><rect x="10" y="42" width="100" height="54" rx="4" fill="#fff8f3"></rect><rect x="10" y="86" width="100" height="10" rx="3" fill="#f1e2d8"></rect><rect x="78" y="6" width="12" height="26" rx="2" fill="#dc5034"></rect><path d="M0 48 L60 4 L120 48 L112 54 L60 16 L8 54 Z" fill="#f26b4f"></path><path d="M8 54 L60 16 L112 54 L112 46 L60 8 L8 46Z" fill="#ff9b83" opacity="0.55"></path><rect x="50" y="60" width="20" height="36" rx="3" fill="#dc5034"></rect><circle cx="65" cy="79" r="1.8" fill="#f8c443"></circle><g><rect x="22" y="58" width="18" height="16" rx="2" fill="#a9c2dc" stroke="#ffffff" stroke-width="2.5"></rect><path d="M31 58 v16 M22 66 h18" stroke="#ffffff" stroke-width="1.6"></path></g><g><rect x="82" y="58" width="18" height="16" rx="2" fill="#a9c2dc" stroke="#ffffff" stroke-width="2.5"></rect><path d="M91 58 v16 M82 66 h18" stroke="#ffffff" stroke-width="1.6"></path></g></g><g><ellipse cx="52" cy="194" rx="28" ry="6" fill="#28344e" opacity="0.09"></ellipse><g><path d="M30 190 v-5 a22 8.36 0 0 0 44 0 v5 a22 8.36 0 0 1 -44 0z" fill="url(#ha-home-gold)"></path><ellipse cx="52" cy="185" rx="22" ry="8.36" fill="#f8c443" stroke="#e09d1c" stroke-width="1"></ellipse></g><g><path d="M30 183 v-5 a22 8.36 0 0 0 44 0 v5 a22 8.36 0 0 1 -44 0z" fill="url(#ha-home-gold)"></path><ellipse cx="52" cy="178" rx="22" ry="8.36" fill="#f8c443" stroke="#e09d1c" stroke-width="1"></ellipse></g><g><path d="M30 176 v-5 a22 8.36 0 0 0 44 0 v5 a22 8.36 0 0 1 -44 0z" fill="url(#ha-home-gold)"></path><ellipse cx="52" cy="171" rx="22" ry="8.36" fill="#f8c443" stroke="#e09d1c" stroke-width="1"></ellipse></g><g><path d="M30 169 v-5 a22 8.36 0 0 0 44 0 v5 a22 8.36 0 0 1 -44 0z" fill="url(#ha-home-gold)"></path><ellipse cx="52" cy="164" rx="22" ry="8.36" fill="#f8c443" stroke="#e09d1c" stroke-width="1"></ellipse></g><g><path d="M30 162 v-5 a22 8.36 0 0 0 44 0 v5 a22 8.36 0 0 1 -44 0z" fill="url(#ha-home-gold)"></path><ellipse cx="52" cy="157" rx="22" ry="8.36" fill="#f8c443" stroke="#e09d1c" stroke-width="1"></ellipse></g><ellipse cx="52" cy="157" rx="13.64" ry="4.84" fill="none" stroke="#ffe38f" stroke-width="2"></ellipse></g><g transform="translate(104 138) scale(0.68)"><ellipse cx="80" cy="70" rx="84" ry="8" fill="#28344e" opacity="0.09"></ellipse><path d="M8 52 C8 40 16 34 30 32 L48 14 C52 10 58 8 66 8 L104 8 C112 8 118 11 124 17 L140 32 C152 34 160 40 160 52 L160 58 C160 62 157 64 153 64 L14 64 C10 64 8 62 8 58Z" fill="#ffffff"></path><path d="M8 52 L160 52 L160 58 C160 62 157 64 153 64 L14 64 C10 64 8 62 8 58Z" fill="#e9edf3"></path><path d="M54 16 C57 13 61 12 66 12 L80 12 L80 32 L38 32Z" fill="#a9c2dc"></path><path d="M86 12 L103 12 C108 12 112 14 116 18 L130 32 L86 32Z" fill="#a9c2dc"></path><rect x="146" y="38" width="12" height="6" rx="3" fill="#ffe38f"></rect><rect x="10" y="40" width="10" height="6" rx="3" fill="#ff9b83"></rect><g><circle cx="38" cy="62" r="15" fill="#2c3446"></circle><circle cx="38" cy="62" r="7" fill="#c8cfda"></circle></g><g><circle cx="128" cy="62" r="15" fill="#2c3446"></circle><circle cx="128" cy="62" r="7" fill="#c8cfda"></circle></g></g><g transform="translate(234 50) rotate(8)"><ellipse cx="55" cy="133.4" rx="53.900000000000006" ry="8" fill="#28344e" opacity="0.09"></ellipse><rect x="4" y="6" width="98" height="127.4" rx="16" fill="#dc5034"></rect><rect width="98" height="127.4" rx="16" fill="url(#ha-home-coral)"></rect><rect x="12" y="12" width="74" height="36" rx="8" fill="#fff8f3"></rect><rect x="20" y="22" width="33.300000000000004" height="6" rx="3" fill="#ffe2d9"></rect><rect x="14" y="58" width="14" height="12.48" rx="4" fill="#ffe2d9"></rect><rect x="32" y="58" width="14" height="12.48" rx="4" fill="#ffe2d9"></rect><rect x="50" y="58" width="14" height="12.48" rx="4" fill="#ffe2d9"></rect><rect x="68" y="58" width="14" height="12.48" rx="4" fill="#ff9b83"></rect><rect x="14" y="74.48" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="32" y="74.48" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="50" y="74.48" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="68" y="74.48" width="14" height="12.48" rx="4" fill="#ff9b83"></rect><rect x="14" y="90.96000000000001" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="32" y="90.96000000000001" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="50" y="90.96000000000001" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="68" y="90.96000000000001" width="14" height="12.48" rx="4" fill="#ff9b83"></rect><rect x="14" y="107.44" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="32" y="107.44" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="50" y="107.44" width="14" height="12.48" rx="4" fill="#fff8f3"></rect><rect x="68" y="107.44" width="14" height="12.48" rx="4" fill="#ff9b83"></rect></g><g><ellipse cx="300" cy="204" rx="26" ry="6" fill="#28344e" opacity="0.09"></ellipse><g><path d="M280 200 v-5 a20 7.6 0 0 0 40 0 v5 a20 7.6 0 0 1 -40 0z" fill="url(#ha-home-gold)"></path><ellipse cx="300" cy="195" rx="20" ry="7.6" fill="#f8c443" stroke="#e09d1c" stroke-width="1"></ellipse></g><g><path d="M280 193 v-5 a20 7.6 0 0 0 40 0 v5 a20 7.6 0 0 1 -40 0z" fill="url(#ha-home-gold)"></path><ellipse cx="300" cy="188" rx="20" ry="7.6" fill="#f8c443" stroke="#e09d1c" stroke-width="1"></ellipse></g><g><path d="M280 186 v-5 a20 7.6 0 0 0 40 0 v5 a20 7.6 0 0 1 -40 0z" fill="url(#ha-home-gold)"></path><ellipse cx="300" cy="181" rx="20" ry="7.6" fill="#f8c443" stroke="#e09d1c" stroke-width="1"></ellipse></g><ellipse cx="300" cy="181" rx="12.4" ry="4.4" fill="none" stroke="#ffe38f" stroke-width="2"></ellipse></g><g transform="translate(320 40)" stroke="#f26b4f" stroke-width="3" stroke-linecap="round"><path d="M0 10 L8 0 M6 16 L18 10 M-4 -2 L-2 -12"></path></g></svg></section><div class="gs-play" id="gs-play" aria-live="polite"><section class="kbo-card gs-q"><p class="gs-q__cat">오늘의 문제</p><h2 class="gs-q__title">문제를 불러오고 있어요</h2><p class="gs-q__detail">🏢 아파트 · 🚗 중고차 · ⚾ 야구 연봉 · ⛳ 골프 상금 · 📺 구독료</p></section></div><article class="kbo-guide"><section class="kbo-card"><h2 class="kbo-card__title">이렇게 풀어요</h2><ul class="kbo-how"><li><strong>하루 5문제</strong> 아파트, 중고차, 야구 연봉, 골프 상금, 구독료에서 한 문제씩 나와요. 보기 4개 중 진짜 가격을 고르면 바로 정답과 그 돈의 크기를 알려 드려요.</li><li><strong>보기는 이렇게 만들어요</strong> 정답 하나와, 정답의 절반쯤부터 두 배쯤 사이에서 고른 오답 셋이에요. 모두 같은 자리에서 반올림해서 정답만 튀어 보이지 않게 했어요. 구독료 문제는 같은 서비스의 다른 요금제 실제 요금을 보기에 먼저 섞어서, 넷플릭스 스탠다드와 프리미엄처럼 헷갈리는 값 사이에서 골라야 해요.</li><li><strong>틀려도 배워 가요</strong> 빗나간 만큼을 치킨 마리 수로, 맞힌 가격은 직장인이 몇 시간 일해야 버는 돈인지로 바꿔 보여 드려요. 문제마다 더 자세히 볼 수 있는 계산기로 이어져요.</li><li><strong>연속 기록과 칭호</strong> 매일 5문제를 다 풀면 연속 기록이 하루씩 늘어요. 카테고리마다 맞힌 수가 1개면 새내기, 5개면 감별사, 15개면 고수, 40개면 고인물이 돼요.</li></ul></section><section class="kbo-card kbo-sources"><h2 class="kbo-card__title">문제는 어디서 나오나요</h2><ul><li><span aria-hidden="true">🏢</span> 국토교통부 아파트 매매 실거래가, 191문제 · <a href="/apt/">연봉 모아 집 사기</a></li><li><span aria-hidden="true">🚗</span> 엔카 월간 중고차 시세 보도, 36문제 · <a href="/car/">자차 계산기</a></li><li><span aria-hidden="true">⚾</span> KBO·구단 연봉 발표 보도, 71문제 · <a href="/kbo/">프로야구 선수 연봉</a></li><li><span aria-hidden="true">⛳</span> KLPGA·KPGA·PGA·LPGA 시즌 결산 보도, 29문제 · <a href="/klpga/">골프 선수 상금</a><span> · <a href="/kpga/">KPGA</a></span><span> · <a href="/pga/">PGA</a></span><span> · <a href="/lpga/">LPGA</a></span></li><li><span aria-hidden="true">📺</span> 서비스 공식 요금표와 요금 보도, 107문제 · <a href="/subscription/">월 구독료 계산기</a></li></ul><p>각 계산기 페이지 맨 아래에 원래 출처를 모두 적어 두었어요. 자료가 새로 나오면 문제의 정답도 함께 바뀌어요.</p></section><section class="kbo-card"><h2 class="kbo-card__title">자주 묻는 질문</h2><div class="kbo-faq"><details><summary>정답 가격은 어디서 가져왔나요?</summary><p>돈미터 다른 계산기가 이미 출처를 달아 정리한 자료만 써요. 아파트는 국토교통부 실거래가(전용 84㎡ 최근 1년 가중 중간값), 중고차는 엔카 중고차 시세 보도, 야구 연봉은 KBO·구단 발표 보도, 골프 상금은 시즌 결산 보도, 구독료는 서비스 공식 요금표예요. 문제마다 정답 아래에 기준을 적어 두었어요.</p></details><details><summary>하루에 몇 문제를 풀 수 있나요?</summary><p>하루 5문제예요. 아파트, 중고차, 야구 연봉, 골프 상금, 구독료에서 한 문제씩 나오고, 한국 시간 0시에 새 문제로 바뀌어요. 같은 날에는 누구나 같은 문제와 같은 보기를 받아서 친구와 점수를 겨룰 수 있어요.</p></details><details><summary>🟩🟨🟥는 무슨 뜻인가요?</summary><p>🟩는 정답, 🟨는 정답은 아니지만 고른 값이 정답과 30% 안으로 가까웠다는 뜻, 🟥는 그보다 많이 빗나갔다는 뜻이에요. 공유할 때는 이 칸만 보내고 정답은 보내지 않아요.</p></details><details><summary>상품이나 포인트를 주나요?</summary><p>아니요. 돈미터는 상품, 포인트, 현금성 보상을 주지 않아요. 매일 푼 기록으로 연속 기록이 쌓이고, 카테고리마다 맞힌 문제 수로 칭호(새내기, 감별사, 고수, 고인물)가 올라가요.</p></details><details><summary>기록은 어디에 저장되나요?</summary><p>지금 쓰는 브라우저 안(localStorage)에만 저장돼요. 로그인이나 개인정보를 받지 않고, 돈미터 서버에도 보내지 않아요. 그래서 다른 기기나 다른 브라우저에서는 기록이 이어지지 않고, 방문 기록을 지우면 기록도 사라져요.</p></details><details><summary>하루를 건너뛰면 연속 기록은 어떻게 되나요?</summary><p>어제 문제를 다 풀지 않았다면 오늘부터 다시 1일이 돼요. 최고 연속 기록은 그대로 남아요.</p></details></div></section></article></main><footer class="footer"><ul class="footer__links"><li><a href="/youtuber/">유튜버 수익 계산기</a></li><li><a href="/wedding-gift/">축의금 계산기</a></li><li><a href="/kbo/">프로야구 선수 연봉</a></li><li class="foot-golf">골프 선수 상금 <a href="/klpga/" title="여자골프 선수 상금">KLPGA</a> · <a href="/kpga/" title="남자골프 선수 상금">KPGA</a> · <a href="/pga/" title="PGA 선수 상금">PGA</a> · <a href="/lpga/" title="LPGA 선수 상금">LPGA</a></li><li><a href="/apt/">연봉 모아 집 사기</a></li><li><a href="/jonber/">월급 분당 계산기</a></li><li><a href="/survive/">존버 계산기</a></li><li><a href="/commute/">직주근접 계산기</a></li><li><a href="/car/">자차 계산기</a></li><li><a href="/subscription/">월 구독료 계산기</a></li><li><a href="/guess/">이거 얼마게?</a></li><li><a href="/money-test/">돈 성향 테스트</a></li><li><a href="/channel/">유튜버별 수익</a></li><li><a href="/guide/">돈 가이드</a></li><li><a href="/how/">계산 방법</a></li><li><a href="/faq/">자주 묻는 질문</a></li><li><a href="/about/">사이트 소개</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/terms/">이용약관</a></li><li><a href="/contact/">문의</a></li></ul><div class="social"><a class="social__btn" href="https://www.instagram.com/donmeter.official" target="_blank" rel="noopener" aria-label="돈미터 인스타그램 (새 창)" title="돈미터 인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="dot" cx="17.3" cy="6.7" r="1.1"></circle></svg></a></div><p>문제의 가격은 돈미터 계산기가 공공데이터와 언론 보도에서 옮겨 정리한 자료예요. 정답은 그 자료 기준이고, 실제 거래가와 요금은 시점과 조건에 따라 달라요. 상품이나 보상은 없어요.</p></footer></div><!--/prerender--></div>
+  </body>
+</html>
