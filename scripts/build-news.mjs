@@ -6,6 +6,7 @@
 // 만드는 것
 //   public/news/index.html            최근 두 달의 글 + 달별 모아 보기 링크 (<!-- news:list --> 와 <!-- /news:list --> 사이만 다시 쓴다)
 //   public/news/archive/YYYY-MM/      달마다 한 페이지. 머리(head)와 메뉴·바닥글은 public/news/index.html 을 본떠 만든다
+//   index.html (사이트 첫 화면)       최근 글 세 편 카드 (<!-- news:home --> 와 <!-- /news:home --> 사이만 다시 쓴다)
 // 지난 달 보관 페이지는 이 스크립트가 통째로 다시 쓰므로 손으로 고치지 않는다.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -16,6 +17,9 @@ const SITE = 'https://donmeter.com'
 const HUB = path.join(ROOT, 'public/news/index.html')
 const DATA = path.join(ROOT, 'data/news.json')
 const RECENT_MONTHS = 2
+const HOME = path.join(ROOT, 'index.html')
+const HOME_CARDS = 3
+const HOME_MARK = /( *)<!-- news:home[^>]*-->[\s\S]*?<!-- \/news:home -->/
 const WEEKDAY = '일월화수목금토'
 const START = /( *)<!-- news:list[^>]*-->[\s\S]*?<!-- \/news:list -->/
 
@@ -156,6 +160,32 @@ for (const [i, m] of months.entries()) {
   const dir = path.join(ROOT, 'public/news/archive', m.key)
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, 'index.html'), h)
+}
+
+// ---------- 첫 화면 카드 ----------
+let home = fs.readFileSync(HOME, 'utf8')
+if (!HOME_MARK.test(home)) {
+  console.error('[news] index.html 에 <!-- news:home --> … <!-- /news:home --> 표시가 없어 첫 화면 카드는 건너뜁니다')
+} else {
+  const cards = list.slice(0, HOME_CARDS).map((it) => {
+    const d = new Date(it.date + 'T00:00:00Z')
+    const md = `${d.getUTCMonth() + 1}.${String(d.getUTCDate()).padStart(2, '0')} ${WEEKDAY[d.getUTCDay()]}`
+    return `            <li>
+              <a href="/news/${it.slug}/">
+                <span class="home-news__meta"><span class="home-news__tag">${esc(it.tag)}</span><time datetime="${it.date}">${md}</time></span>
+                <strong>${esc(it.title)}</strong>
+                <span class="home-news__sum">${esc(it.summary)}</span>
+              </a>
+            </li>`
+  })
+  home = home.replace(HOME_MARK, (_, sp) =>
+    `${sp}<!-- news:home 여기부터 아래 표시까지는 scripts/build-news.mjs 가 data/news.json 의 최근 글로 다시 쓴다 -->
+${sp}<ul class="home-news__list">
+${cards.join('\n')}
+${sp}</ul>
+${sp}<!-- /news:home -->`,
+  )
+  fs.writeFileSync(HOME, home)
 }
 
 console.log(`[news] 글 ${list.length}편: 목록 페이지(최근 ${recent.length}달)와 달별 보관 페이지 ${months.length}개를 다시 썼습니다`)

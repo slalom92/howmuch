@@ -54,6 +54,24 @@ a { color: inherit; }
 .quick svg { flex: none; width: 20px; height: 20px; }
 .quick strong { transition: opacity 0.18s ease; }
 .quick strong.is-swapping { opacity: 0; }
+/* 많이 찾는 계산 주제는 세 개만 (HOT 순서는 index.html 스크립트가 맞춘다) */
+.quick li:nth-child(n + 4) { display: none; }
+
+/* 오늘의 돈 뉴스 카드 (최근 글 세 편, scripts/build-news.mjs 가 채운다) */
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sec-head .sec-title { margin-right: 0; }
+.sec-more { margin: 0 4px 12px; flex: none; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.sec-more:hover { color: var(--seal-ink, var(--seal)); text-decoration: underline; }
+.home-news__list { margin: 0 -16px; padding: 2px 16px 8px; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 78%); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
+.home-news__list::-webkit-scrollbar { display: none; }
+.home-news__list li { scroll-snap-align: start; }
+.home-news__list a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px; border-radius: 16px; text-decoration: none; background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.05), 0 10px 26px -22px rgba(var(--shadow-rgb), 0.5); border: 1px solid transparent; }
+.home-news__list a:hover { border-color: var(--seal); }
+.home-news__list a:focus-visible { outline: 3px solid var(--seal); outline-offset: 2px; }
+.home-news__meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.home-news__tag { padding: 2px 8px; border-radius: 999px; background: var(--seal-tint); color: var(--seal-ink, var(--seal)); font-weight: 700; }
+.home-news__list strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 15px; line-height: 1.45; }
+.home-news__sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: auto; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
 /* 첫 화면 아래 소개 글: 무엇을, 어떤 데이터로 재는지 (검색 로봇도 읽는 본문) */
 /* 약속 카드 두 장: 계산 기준, 가입 없음 */
@@ -118,7 +136,10 @@ a { color: inherit; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); }
   .hero h1 { font-size: 50px; }
   .hero__art { margin: -20px 0 -10px; }
-  .quick, .promise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 계산 주제와 뉴스 카드는 한 줄에 세 개, 같은 높이 */
+  .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-news__list { margin: 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
 }
 
 /* 쿠팡 파트너스 (partners.js 가 채운다. 배너 id가 없으면 빈 자리로 남아 보이지 않는다) */
