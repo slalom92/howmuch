@@ -1,4 +1,4 @@
-// 월 구독료 계산기: OTT·음악·게임·AI·자동차·쇼핑 멤버십·운동 회원권·생활 렌탈 중 쓰는 것과 요금제를 고르면
+// 월 구독료 계산기: OTT·음악·게임·AI·자동차·개인형 이동수단·쇼핑 멤버십·운동 회원권·생활 렌탈 중 쓰는 것과 요금제를 고르면
 // 한 달·1년 구독료와 "월급의 몇 %인지, 치킨 몇 마리인지, 몇 년 모으면 무슨 차인지" 를 보여 준다
 //
 // - 사용자는 숫자를 직접 쓰지 않고 서비스와 요금제(대표 값), 연봉(대표 값)만 고른다.
@@ -11,7 +11,7 @@ import { CARS, SRC as CAR_SRC, USED_AS_OF } from '../car/cars.js'
 
 export { SALARIES }
 
-export const AS_OF = '2026년 11월 26일'
+export const AS_OF = '2026년 12월 1일'
 export const DAYS_PER_MONTH = 365 / 12
 export const CHICKEN = 23000 // BBQ 황금올리브 (월급 분당 계산기와 같은 값)
 export const RAMEN = 1000 // 신라면 봉지 1개 (존버 계산기와 같은 값)
@@ -73,6 +73,10 @@ export const SOURCES = {
   water: { label: '폭선, 코웨이 아이콘 정수기 렌탈 요금 (2026년 9월 3일, 할인 기간이 끝난 뒤 월 요금)', url: 'https://foxun.net/aicon-water-purifier-2-rental/' },
   bidet: { label: '유리지갑, 비데 렌탈 요금 (2026년 8월 19일 코웨이·청호나이스 렌탈몰 기준)', url: 'https://glasswallet.com/blog/bidet-rental-cost-guide/' },
   mattress: { label: '폭선, 매트리스 렌탈 월 요금 (2026년 8월 31일, 쿠쿠 공식 방문관리 요금 포함)', url: 'https://foxun.net/mattress-rental-cost/' },
+  ddareungi: { label: '서울시, 공공자전거 따릉이 이용 요금 (정기권 1시간권·2시간권, 2026년 3월 10일 수정)', url: 'https://news.seoul.go.kr/traffic/archives/33719' },
+  climateBike: { label: '내 손안에 서울, 기후동행카드에 3,000원 더하면 따릉이 30일 2시간씩 무제한', url: 'https://mediahub.seoul.go.kr/archives/2013755' },
+  elecle: { label: '한국경제, 쏘카일레클 무제한 패스 출시 (1개월 7,900원·4개월 19,900원·12개월 49,900원)', url: 'https://www.hankyung.com/article/202509091635i' },
+  swing: { label: '앱스토어, 스윙 베이직 멤버십 월 4,900원 (잠금해제 무제한 무료, 10분당 1,000원)', url: 'https://apps.apple.com/kr/app/id1459344011' },
   morning: { label: '뉴스와, 기아 모닝 2021년식 중고 평균 등록가격 1,099만 원 (2026년 10월)', url: 'https://www.news-wa.com/article/automobiles/2026/10/29/20261029500018' },
 }
 
@@ -86,6 +90,7 @@ export const CATEGORIES = [
   { id: 'food', label: '배달·장보기' },
   { id: 'shop', label: '쇼핑 멤버십' },
   { id: 'car', label: '자동차' },
+  { id: 'pm', label: '개인형 이동수단' },
   { id: 'fit', label: '운동' },
   { id: 'rental', label: '생활 렌탈' },
 ]
@@ -362,6 +367,29 @@ export const SERVICES = [
       { id: 'base', label: '기본', price: 9900 },
     ],
   },
+  // 개인형 이동수단: 공공자전거·공유 전기자전거·공유 킥보드 정기권
+  {
+    id: 'ddareungi', cat: 'pm', name: '따릉이', def: 'h1m1', src: ['ddareungi', 'climateBike'], note: '서울 공공자전거예요. 한 번 빌려 1시간(2시간권은 2시간)까지 타고, 넘으면 5분마다 200원이 붙어요. 365일권은 12로 나눴어요.',
+    tiers: [
+      { id: 'h1m1', label: '1시간권 30일', price: 5000 },
+      { id: 'h1y1', label: '1시간권 365일', price: 2500, yearly: 30000 },
+      { id: 'h2m1', label: '2시간권 30일', price: 7000 },
+      { id: 'h2y1', label: '2시간권 365일', price: 3333, yearly: 40000 },
+      { id: 'climate', label: '기후동행카드에 추가', price: 3000, note: '2시간권·카드값 따로' },
+    ],
+  },
+  {
+    id: 'elecle', cat: 'pm', name: '쏘카일레클 무제한 패스', def: 'm1', src: ['elecle'], note: '공유 전기자전거를 한 번에 15분까지 무제한으로 타요. 15분을 넘기면 분당 요금이 붙어요. 긴 기간권은 한 달 값으로 나눴어요.',
+    tiers: [
+      { id: 'm1', label: '1개월권', price: 7900 },
+      { id: 'm4', label: '4개월권', price: 4975, per: '4개월 19,900원 ÷ 4' },
+      { id: 'm12', label: '12개월권', price: 4158, yearly: 49900 },
+    ],
+  },
+  {
+    id: 'swing', cat: 'pm', name: '스윙 베이직 멤버십', def: 'basic', src: ['swing'], note: '공유 킥보드·전기자전거의 잠금해제 요금이 무료가 되는 멤버십이에요. 타는 값은 10분에 1,000원 따로 내요.',
+    tiers: [{ id: 'basic', label: '월 멤버십', price: 4900 }],
+  },
   // 쇼핑 멤버십
   {
     id: 'coupang', cat: 'shop', name: '쿠팡 와우', def: 'wow', src: ['coupang'], note: '쿠팡플레이와 쿠팡이츠 무료배달이 같이 들어 있어요.',
@@ -558,7 +586,7 @@ export const carLink = (st, id) => `/car/?pay=${st.pay}${id ? `&car=${id}` : ''}
 export const FAQ = [
   {
     q: '구독료는 어디서 가져왔나요?',
-    a: '서비스마다 공식 요금 페이지나 요금을 보도한 기사에서 2026년 11월 26일 기준 한국 요금을 옮겼어요. 모두 부가세가 포함된 한 달 요금이고, 첫 달 무료나 첫해 할인 같은 이벤트 가격은 뺐어요. 출처는 페이지 맨 아래에 모아 뒀어요.',
+    a: '서비스마다 공식 요금 페이지나 요금을 보도한 기사에서 2026년 12월 1일 기준 한국 요금을 옮겼어요. 모두 부가세가 포함된 한 달 요금이고, 첫 달 무료나 첫해 할인 같은 이벤트 가격은 뺐어요. 출처는 페이지 맨 아래에 모아 뒀어요.',
   },
   {
     q: '1년권은 어떻게 계산했나요?',
@@ -579,6 +607,10 @@ export const FAQ = [
   {
     q: '헬스장·골프연습장·수영장은 어떤 값인가요?',
     a: '헬스장은 소비자교육중앙회가 2022년 전국 헬스장 952곳의 가격표를 조사한 평균이에요(1개월 95,467원, 3개월 220,536원, 12개월 578,662원). 3개월·12개월 등록은 한 달 값으로 나눴어요. 골프연습장은 서울 용산 효창골프연습장, 수영장은 서울 잠실수영장(공공)의 성인 요금이라 동네와 시설에 따라 차이가 커요.',
+  },
+  {
+    q: '따릉이·전기자전거·킥보드 정기권은 어떤 값인가요?',
+    a: '따릉이는 서울시가 안내하는 정기권 요금이에요(1시간권 30일 5,000원·365일 30,000원, 2시간권 30일 7,000원·365일 40,000원). 365일권은 12로 나눴어요. 기후동행카드를 쓰면 3,000원을 더 내고 30일 동안 따릉이를 한 번에 2시간씩 탈 수 있어요(카드값은 따로). 쏘카일레클 무제한 패스는 2025년 9월 출시 때 발표된 값이고, 한 번에 15분까지라 넘으면 분당 요금이 붙어요. 스윙 베이직 멤버십은 잠금해제만 무료가 되고 타는 값은 따로 내요.',
   },
   {
     q: '정수기·비데·매트리스 렌탈료는 어떤 값인가요?',
