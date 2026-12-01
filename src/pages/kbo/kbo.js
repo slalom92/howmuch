@@ -42,6 +42,8 @@ export const SOURCES = {
   fa27_choi: { label: '엑스포츠뉴스, SSG 최지훈 4년 67억 원 FA 계약 공식 발표', url: 'https://www.xportsnews.com/article/2220592' },
   fa27_moon: { label: '연합뉴스(네이트), SSG 문승원 최대 3년·15억 원 FA 계약 보도 (2026.11.22)', url: 'https://m.news.nate.com/view/20261123n02201' },
   fa27_week1: { label: '이투데이, 프로야구 FA 개장 일주일 계약 상황 정리 (2026.11.23)', url: 'https://www.etoday.co.kr/news/view/2651390' },
+  noh_ext: { label: '뉴시스, 한화 노시환 11년 최대 307억 원 비FA 다년계약 발표 보도 (2026.2.23)', url: 'https://www.newsis.com/view/NISX20260223_0003521881' },
+  noh_post: { label: '스포티비뉴스, 노시환 메이저리그 포스팅 불발·한화 복귀 보도 (2026.12.2)', url: 'https://www.spotvnews.co.kr/news/articleView.html?idxno=1022919' },
   kbo_player: { label: 'KBO 선수 정보, 2026 연봉', url: 'https://www.koreabaseball.com/Player/Search.aspx' },
   minimum: { label: '스포츠조선, KBO 최저 연봉 규정 보도', url: 'https://v.daum.net/v/1v6ZnzkPzQ' },
 }
@@ -85,7 +87,7 @@ export const PLAYERS = [
   { name: '김광현', team: 'ssg', pos: '투수', pay: 150000, prev: 300000, stats: null, tving: 77829, src: ['kbo_player', 'ssg_kim'] },
   { name: '오지환', team: 'lg', pos: '내야수', pay: 140000, prev: 30000, history: { 2024: 30000, 2025: 30000, 2026: 140000 }, note: '야수 연봉 3위, LG 1위예요. 6년 FA 계약 3년째라 연봉이 크게 올랐어요.', stats: { g: 126, ab: 392, h: 95, hr: 14, rbi: 61, avg: '0.242' }, tving: 79109, src: ['kbo_x', 'lg_osen'] },
   { name: '원태인', team: 'samsung', pos: '투수', pay: 100000, prev: 63000, note: '8년 차 선수 최고 연봉 기록이에요.', stats: { g: 26, w: 7, l: 9, sv: 0, hld: 0, ip: '145 1/3', so: 117, era: '4.52' }, tving: 69446, src: ['samsung'] },
-  { name: '노시환', team: 'hanwha', pos: '내야수', pay: 100000, prev: 33000, note: '한화 연봉 재계약 선수 중 최고 인상액(약 203%)이에요.', stats: { g: 127, ab: 505, h: 143, hr: 29, rbi: 96, avg: '0.283' }, tving: 69737, src: ['hanwha'] },
+  { name: '노시환', team: 'hanwha', pos: '내야수', pay: 100000, prev: 33000, note: '한화 연봉 재계약 선수 중 최고 인상액(약 203%)이에요. 2026년 2월 한화와 2027~2037년 11년 최대 307억 원(옵션 포함, 계약금·연봉 나눔은 비공개)의 비FA 다년계약을 맺었어요. 시즌 뒤 메이저리그 포스팅에 나섰지만 12월 2일 마감까지 계약하지 못해 이 계약이 그대로 시작돼요.', stats: { g: 127, ab: 505, h: 143, hr: 29, rbi: 96, avg: '0.283' }, tving: 69737, src: ['hanwha', 'noh_ext', 'noh_post'] },
   { name: '구창모', team: 'nc', pos: '투수', pay: 90000, prev: 10000, note: '2026 연봉 인상률 1위(800%)예요.', stats: { g: 29, w: 12, l: 8, sv: 0, hld: 0, ip: '163', so: 133, era: '4.03' }, tving: 65933, src: ['yang'] },
   { name: '홍창기', team: 'lg', pos: '외야수', pay: 52000, prev: 65000, stats: { g: 128, ab: 415, h: 99, hr: 0, rbi: 33, avg: '0.239' }, tving: 66108, src: ['lg'] },
   { name: '박동원', team: 'lg', pos: '포수', pay: 50000, prev: 120000, note: 'FA 계약 마지막 해라 연봉이 줄었어요.', stats: { g: 128, ab: 346, h: 78, hr: 14, rbi: 56, avg: '0.225' }, tving: 79365, src: ['lg_osen'] },
