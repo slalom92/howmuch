@@ -44,6 +44,8 @@ export const SOURCES = {
   fa27_week1: { label: '이투데이, 프로야구 FA 개장 일주일 계약 상황 정리 (2026.11.23)', url: 'https://www.etoday.co.kr/news/view/2651390' },
   noh_ext: { label: '뉴시스, 한화 노시환 11년 최대 307억 원 비FA 다년계약 발표 보도 (2026.2.23)', url: 'https://www.newsis.com/view/NISX20260223_0003521881' },
   noh_post: { label: '스포티비뉴스, 노시환 메이저리그 포스팅 불발·한화 복귀 보도 (2026.12.2)', url: 'https://www.spotvnews.co.kr/news/articleView.html?idxno=1022919' },
+  fa27_koo: { label: '노컷뉴스, SSG 구자욱 8년 308억 원 FA 계약 발표 보도 (2026.12.3)', url: 'https://www.nocutnews.co.kr/news/6616611' },
+  fa27_koo_dg: { label: '대구MBC, 구자욱 SSG행·노시환 계약 넘은 역대 최고액 보도 (2026.12.3)', url: 'https://dgmbc.com/NewsArticle/876831' },
   kbo_player: { label: 'KBO 선수 정보, 2026 연봉', url: 'https://www.koreabaseball.com/Player/Search.aspx' },
   minimum: { label: '스포츠조선, KBO 최저 연봉 규정 보도', url: 'https://v.daum.net/v/1v6ZnzkPzQ' },
 }
@@ -124,7 +126,7 @@ export const PLAYERS = [
   { name: '박해민', team: 'lg', pos: '외야수', pay: 80000, stats: { g: 144, ab: 496, h: 143, hr: 5, rbi: 57, avg: '0.288' }, tving: 62415, src: ['kbo_player'] },
   { name: '이영하', team: 'doosan', pos: '투수', pay: 60000, stats: { g: 61, w: 6, l: 5, sv: 26, hld: 0, ip: '68', so: 90, era: '3.18' }, tving: 66291, src: ['kbo_player'] },
   { name: '최원준', team: 'kt', pos: '외야수', pay: 60000, stats: { g: 140, ab: 585, h: 208, hr: 9, rbi: 74, avg: '0.356' }, tving: 66606, src: ['kbo_player'] },
-  { name: '구자욱', team: 'samsung', pos: '외야수', pay: 50000, stats: { g: 114, ab: 420, h: 156, hr: 15, rbi: 102, avg: '0.371' }, tving: 62404, src: ['kbo_player'] },
+  { name: '구자욱', team: 'samsung', pos: '외야수', pay: 50000, note: '2026년 타율 0.371·출루율 0.458로 두 부문 1위였고, 한국시리즈 MVP였어요. 시즌 뒤 FA로 2026년 12월 SSG와 8년 최대 308억 원(계약금 150억, 연봉 총액 129억, 옵션 29억)에 계약했어요. 노시환의 11년 307억 원을 넘은 KBO 역대 최고액이에요.', stats: { g: 114, ab: 420, h: 156, hr: 15, rbi: 102, avg: '0.371' }, tving: 62404, src: ['kbo_player', 'fa27_koo', 'fa27_koo_dg'] },
   { name: '심우준', team: 'hanwha', pos: '내야수', pay: 45000, approx: true, note: '2025~2028년 4년 계약의 연봉 총액 18억 원을 해마다 같게 나눠 어림했어요. FA 계약은 해마다 받는 금액이 다른 경우가 많아 실제 2026년 연봉과 다를 수 있어요.', stats: { g: 128, ab: 394, h: 104, hr: 7, rbi: 47, avg: '0.264' }, tving: 64006, src: ['fa_sim'] },
   { name: '조수행', team: 'doosan', pos: '외야수', pay: 20000, approx: true, note: '2026~2029년 4년 계약의 연봉 총액 8억 원을 해마다 같게 나눠 어림했어요. FA 계약은 해마다 받는 금액이 다른 경우가 많아 실제 2026년 연봉과 다를 수 있어요.', stats: { g: 119, ab: 189, h: 61, hr: 0, rbi: 21, avg: '0.323' }, tving: 66209, src: ['fa_list'] },
   // KBO 선수 정보에서 확인한 연봉
