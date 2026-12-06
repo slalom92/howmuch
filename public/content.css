@@ -834,6 +834,17 @@ a:hover {
 }
 
 
+/* 뉴스 글 작성 방식 안내 (참고 자료 바로 위) */
+.doc .news-made {
+  margin: 32px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--paper-tint, #f7f8fa);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 /* 쿠팡 파트너스 (partners.js 가 배너 id가 있을 때만 넣는다) */
 .doc .partners-note {
   margin: -8px 0 24px;

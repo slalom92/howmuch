@@ -74,6 +74,7 @@ export const MENU_HELP = [
   { href: '/how/', label: '계산 방법' },
   { href: '/faq/', label: '자주 묻는 질문' },
   { href: '/about/', label: '사이트 소개' },
+  { href: '/editorial/', label: '콘텐츠 원칙' },
 ]
 
 // 넓은 화면에서 "메뉴" 왼쪽에 보이는 링크 하나 (가장 자주 바뀌는 글)
@@ -87,6 +88,7 @@ const GOLF_HREFS = MENU_GOLF.map((g) => g.href)
 export const FOOTER_MENU = [
   ...MENU.slice(1).flatMap((m) => (m.href === KLPGA ? [{ href: KLPGA, label: '골프 선수 상금', children: MENU_GOLF }] : GOLF_HREFS.includes(m.href) ? [] : [m])),
   { href: '/about/', label: '사이트 소개' },
+  { href: '/editorial/', label: '콘텐츠 원칙' },
   { href: '/privacy/', label: '개인정보처리방침' },
   { href: '/terms/', label: '이용약관' },
   { href: '/contact/', label: '문의' },

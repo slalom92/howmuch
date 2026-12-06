@@ -144,6 +144,8 @@ for (const [i, m] of months.entries()) {
   h = h.replace(/("url": ")https:\/\/donmeter\.com\/news\/(")/, `$1${url}$2`)
   // 이 페이지는 "오늘의 돈 뉴스" 목록 자체가 아니므로 메뉴의 현재 위치 표시는 뺀다 (sync-menu.mjs 와 같은 결과)
   h = h.replace(/ aria-current="page"/g, '')
+  // 보관 페이지는 목록뿐이라 검색 결과에는 넣지 않고(noindex), 안의 글 링크는 따라가게 둔다(follow)
+  h = h.replace('<link rel="canonical"', '<meta name="robots" content="noindex, follow" />\n    <link rel="canonical"')
   h = h.replace(/<h1>[^<]*<\/h1>/, `<h1>${monthLabel(m)} 오늘의 돈 뉴스</h1>`)
   h = h.replace(
     /<p class="lede">[\s\S]*?<\/p>/,

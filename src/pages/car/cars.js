@@ -1,16 +1,16 @@
 // 자동차 값 데이터: 2023년식 인기 차종의 지금 중고 시세 + 2023년 당시 신차 가격
 //
-// - 중고 시세: 엔카 '2026년 10월 자동차 시세' 보도자료 (2023년식, 주행거리 6만km, 무사고 기준, 단위 만 원)
+// - 중고 시세: 엔카 '2026년 11월 자동차 시세' 보도자료 (2023년식, 주행거리 6만km, 무사고 기준, 단위 만 원)
 //   엔카 사이트를 긁지 않고, 보도된 표의 숫자만 옮겼다. 매달 새 보도가 나오면 used·change 만 바꾸면 된다.
 // - 신차 가격: 2023년 당시(또는 그 연식 출시 때) 제조사 발표 가격을 보도한 기사·자료 (단위 만 원)
 //   옵션 미포함 기본 트림 가격이다. 출처를 찾지 못한 차는 newPrice: null 로 두고 지어내지 않는다.
 //   approx: true 는 트림이나 시점이 엔카 표와 정확히 같지 않아 참고용인 값이다 (newNote 에 이유).
 // - 감가(사라진 돈) = newPrice - used. 옵션·할인·세금은 빠져 있어 실제 손해와는 다를 수 있다.
 
-export const USED_AS_OF = '2026-10'
+export const USED_AS_OF = '2026-11'
 
 export const SRC = {
-  encar: { label: '오토뷰, 엔카 2026년 10월 중고차 시세 보도', url: 'https://www.autoview.co.kr/ko-kr/articles/102118' },
+  encar: { label: '모터트렌드, 엔카 2026년 11월 중고차 시세 보도', url: 'https://www.motortrend.kr/news/articleView.html?idxno=3455' },
   grandeur: { label: '이어카, 2023 그랜저 출시 가격', url: 'https://eacar.co.kr/article/222928416586' },
   grandeurHev: { label: '이어카, 2023 그랜저 하이브리드 가격', url: 'https://eacar.co.kr/article/222950951699' },
   sonata: { label: '뉴데일리, 2023 쏘나타 센슈어스 출시', url: 'https://biz.newdaily.co.kr/site/data/html/2022/07/19/2022071900007.amp.html' },
@@ -45,44 +45,44 @@ export const SRC = {
 // kind: 'kr' 국산, 'im' 수입 / used: 중고 시세(만 원) / change: 전월 대비(%) / newPrice: 2023년 당시 신차 가격(만 원)
 export const CARS = [
   // ---------- 국산 ----------
-  { id: 'grandeur', kind: 'kr', maker: '현대', model: '그랜저', gen: 'GN7', trim: '2.5 가솔린 2WD 캘리그래피', fuel: '가솔린', used: 3155, change: -0.06, newPrice: 4604, newSrc: 'grandeur' },
-  { id: 'grandeur-hev', kind: 'kr', maker: '현대', model: '그랜저 하이브리드', gen: 'GN7', trim: '캘리그래피', fuel: '하이브리드', used: 3560, change: -0.29, newPrice: 5121, newSrc: 'grandeurHev', newNote: '세제혜택 후' },
-  { id: 'sonata', kind: 'kr', maker: '현대', model: '쏘나타', gen: 'DN8', trim: '2.0 인스퍼레이션', fuel: '가솔린', used: 2187, change: -0.51, newPrice: 3357, newSrc: 'sonata', approx: true, newNote: '2023 쏘나타 센슈어스 기준 (디 엣지는 3,530만 원)' },
-  { id: 'avante', kind: 'kr', maker: '현대', model: '아반떼', gen: 'CN7', trim: '1.6 인스퍼레이션', fuel: '가솔린', used: 1902, change: -0.31, newPrice: 2671, newSrc: 'avante', approx: true, newNote: '2023년 3월 더 뉴 아반떼 출시가' },
-  { id: 'casper', kind: 'kr', maker: '현대', model: '캐스퍼', gen: '', trim: '인스퍼레이션', fuel: '가솔린', used: 1337, change: -1.13, newPrice: 1870, newSrc: 'casper' },
-  { id: 'santafe-hev', kind: 'kr', maker: '현대', model: '싼타페 하이브리드', gen: 'MX5', trim: 'HEV 1.6 2WD 캘리그래피', fuel: '하이브리드', used: 3369, change: -0.17, newPrice: 4764, newSrc: 'santafe' },
-  { id: 'palisade', kind: 'kr', maker: '현대', model: '더 뉴 팰리세이드', gen: '', trim: '2.2 디젤 2WD 캘리그래피', fuel: '디젤', used: 3802, change: -1.58, newPrice: 5216, newSrc: 'palisade', approx: true, newNote: '2022년 5월 출시가 (2023년형 기준가)' },
-  { id: 'ioniq5', kind: 'kr', maker: '현대', model: '아이오닉 5', gen: '', trim: '롱레인지 프레스티지', fuel: '전기', used: 3321, change: -1.22, newPrice: 5885, newSrc: 'ioniq5', newNote: '세제혜택 후, 보조금 전' },
-  { id: 'g80', kind: 'kr', maker: '제네시스', model: 'G80', gen: 'RG3', trim: '2.5 터보 AWD', fuel: '가솔린', used: 3900, change: -0.56, newPrice: 5787, newSrc: 'g80', newNote: '기본 5,507만 원 + AWD 280만 원' },
-  { id: 'gv70', kind: 'kr', maker: '제네시스', model: 'GV70', gen: '', trim: '2.5T AWD', fuel: '가솔린', used: 3738, change: -0.81, newPrice: 5204, newSrc: 'gv70' },
-  { id: 'gv80', kind: 'kr', maker: '제네시스', model: 'GV80', gen: '', trim: '2.5T AWD', fuel: '가솔린', used: 4572, change: -0.97, newPrice: 6780, newSrc: 'gv80', newNote: '기본 6,430만 원 + AWD 350만 원' },
-  { id: 'ray', kind: 'kr', maker: '기아', model: '더 뉴 기아 레이', gen: '', trim: '시그니처', fuel: '가솔린', used: 1518, change: -0.24, newPrice: 1720, newSrc: 'ray' },
-  { id: 'k5', kind: 'kr', maker: '기아', model: 'K5', gen: '3세대', trim: '2.0 노블레스', fuel: '가솔린', used: 2138, change: 0.17, newPrice: 2862, newSrc: 'k5' },
-  { id: 'k8', kind: 'kr', maker: '기아', model: 'K8', gen: '', trim: '2.5 2WD 노블레스', fuel: '가솔린', used: 2335, change: -1.02, newPrice: 3573, newSrc: 'k8' },
-  { id: 'sorento-hev', kind: 'kr', maker: '기아', model: '더 뉴 쏘렌토 하이브리드', gen: '4세대', trim: 'HEV 1.6 2WD 그래비티', fuel: '하이브리드', used: 3583, change: -1.4, newPrice: 4455, newSrc: 'sorento', newNote: '세제혜택 후, 2WD 최상위 가격' },
-  { id: 'sportage', kind: 'kr', maker: '기아', model: '스포티지', gen: '5세대', trim: '2.0 디젤 2WD 노블레스', fuel: '디젤', used: 2292, change: -1.64, newPrice: 3151, newSrc: 'sportage' },
-  { id: 'carnival', kind: 'kr', maker: '기아', model: '카니발', gen: '4세대', trim: '디젤 9인승 프레스티지', fuel: '디젤', used: 2296, change: -1.34, newPrice: null },
-  { id: 'ev6', kind: 'kr', maker: '기아', model: 'EV6', gen: '', trim: '롱레인지 어스', fuel: '전기', used: 3319, change: -0.67, newPrice: 5935, newSrc: 'ev6', newNote: '세제혜택 후, 보조금 전' },
-  { id: 'qm6', kind: 'kr', maker: '르노', model: '더 뉴 QM6', gen: '', trim: '2.0 LPe RE 시그니처 2WD', fuel: 'LPG', used: 1828, change: -1.2, newPrice: 3157, newSrc: 'qm6' },
-  { id: 'torres', kind: 'kr', maker: 'KG모빌리티', model: '토레스', gen: '', trim: '1.5 2WD T7', fuel: '가솔린', used: 1904, change: -0.86, newPrice: 3020, newSrc: 'torres', approx: true, newNote: '2022년 7월 출시가' },
-  { id: 'trax', kind: 'kr', maker: '쉐보레', model: '트랙스 크로스오버', gen: '', trim: '1.2 LT 플러스', fuel: '가솔린', used: 1587, change: -0.1, newPrice: 2504, newSrc: 'trax' },
+  { id: 'grandeur', kind: 'kr', maker: '현대', model: '그랜저', gen: 'GN7', trim: '2.5 가솔린 2WD 캘리그래피', fuel: '가솔린', used: 3172, change: 0.54, newPrice: 4604, newSrc: 'grandeur' },
+  { id: 'grandeur-hev', kind: 'kr', maker: '현대', model: '그랜저 하이브리드', gen: 'GN7', trim: '캘리그래피', fuel: '하이브리드', used: 3550, change: -0.28, newPrice: 5121, newSrc: 'grandeurHev', newNote: '세제혜택 후' },
+  { id: 'sonata', kind: 'kr', maker: '현대', model: '쏘나타', gen: 'DN8', trim: '2.0 인스퍼레이션', fuel: '가솔린', used: 2178, change: -0.39, newPrice: 3357, newSrc: 'sonata', approx: true, newNote: '2023 쏘나타 센슈어스 기준 (디 엣지는 3,530만 원)' },
+  { id: 'avante', kind: 'kr', maker: '현대', model: '아반떼', gen: 'CN7', trim: '1.6 인스퍼레이션', fuel: '가솔린', used: 1892, change: -0.52, newPrice: 2671, newSrc: 'avante', approx: true, newNote: '2023년 3월 더 뉴 아반떼 출시가' },
+  { id: 'casper', kind: 'kr', maker: '현대', model: '캐스퍼', gen: '', trim: '인스퍼레이션', fuel: '가솔린', used: 1341, change: 0.35, newPrice: 1870, newSrc: 'casper' },
+  { id: 'santafe-hev', kind: 'kr', maker: '현대', model: '싼타페 하이브리드', gen: 'MX5', trim: 'HEV 1.6 2WD 캘리그래피', fuel: '하이브리드', used: 3379, change: 0.29, newPrice: 4764, newSrc: 'santafe' },
+  { id: 'palisade', kind: 'kr', maker: '현대', model: '더 뉴 팰리세이드', gen: '', trim: '2.2 디젤 2WD 캘리그래피', fuel: '디젤', used: 3748, change: -1.43, newPrice: 5216, newSrc: 'palisade', approx: true, newNote: '2022년 5월 출시가 (2023년형 기준가)' },
+  { id: 'ioniq5', kind: 'kr', maker: '현대', model: '아이오닉 5', gen: '', trim: '롱레인지 프레스티지', fuel: '전기', used: 3298, change: -0.69, newPrice: 5885, newSrc: 'ioniq5', newNote: '세제혜택 후, 보조금 전' },
+  { id: 'g80', kind: 'kr', maker: '제네시스', model: 'G80', gen: 'RG3', trim: '2.5 터보 AWD', fuel: '가솔린', used: 3869, change: -0.8, newPrice: 5787, newSrc: 'g80', newNote: '기본 5,507만 원 + AWD 280만 원' },
+  { id: 'gv70', kind: 'kr', maker: '제네시스', model: 'GV70', gen: '', trim: '2.5T AWD', fuel: '가솔린', used: 3727, change: -0.3, newPrice: 5204, newSrc: 'gv70' },
+  { id: 'gv80', kind: 'kr', maker: '제네시스', model: 'GV80', gen: '', trim: '2.5T AWD', fuel: '가솔린', used: 4557, change: -0.33, newPrice: 6780, newSrc: 'gv80', newNote: '기본 6,430만 원 + AWD 350만 원' },
+  { id: 'ray', kind: 'kr', maker: '기아', model: '더 뉴 기아 레이', gen: '', trim: '시그니처', fuel: '가솔린', used: 1533, change: 0.96, newPrice: 1720, newSrc: 'ray' },
+  { id: 'k5', kind: 'kr', maker: '기아', model: 'K5', gen: '3세대', trim: '2.0 노블레스', fuel: '가솔린', used: 2141, change: 0.13, newPrice: 2862, newSrc: 'k5' },
+  { id: 'k8', kind: 'kr', maker: '기아', model: 'K8', gen: '', trim: '2.5 2WD 노블레스', fuel: '가솔린', used: 2319, change: -0.69, newPrice: 3573, newSrc: 'k8' },
+  { id: 'sorento-hev', kind: 'kr', maker: '기아', model: '더 뉴 쏘렌토 하이브리드', gen: '4세대', trim: 'HEV 1.6 2WD 그래비티', fuel: '하이브리드', used: 3544, change: -1.09, newPrice: 4455, newSrc: 'sorento', newNote: '세제혜택 후, 2WD 최상위 가격' },
+  { id: 'sportage', kind: 'kr', maker: '기아', model: '스포티지', gen: '5세대', trim: '2.0 디젤 2WD 노블레스', fuel: '디젤', used: 2303, change: 0.48, newPrice: 3151, newSrc: 'sportage' },
+  { id: 'carnival', kind: 'kr', maker: '기아', model: '카니발', gen: '4세대', trim: '디젤 9인승 프레스티지', fuel: '디젤', used: 2271, change: -1.1, newPrice: null },
+  { id: 'ev6', kind: 'kr', maker: '기아', model: 'EV6', gen: '', trim: '롱레인지 어스', fuel: '전기', used: 3299, change: -0.6, newPrice: 5935, newSrc: 'ev6', newNote: '세제혜택 후, 보조금 전' },
+  { id: 'qm6', kind: 'kr', maker: '르노', model: '더 뉴 QM6', gen: '', trim: '2.0 LPe RE 시그니처 2WD', fuel: 'LPG', used: 1811, change: -0.94, newPrice: 3157, newSrc: 'qm6' },
+  { id: 'torres', kind: 'kr', maker: 'KG모빌리티', model: '토레스', gen: '', trim: '1.5 2WD T7', fuel: '가솔린', used: 1884, change: -1.06, newPrice: 3020, newSrc: 'torres', approx: true, newNote: '2022년 7월 출시가' },
+  { id: 'trax', kind: 'kr', maker: '쉐보레', model: '트랙스 크로스오버', gen: '', trim: '1.2 LT 플러스', fuel: '가솔린', used: 1567, change: -1.27, newPrice: 2504, newSrc: 'trax' },
   // ---------- 수입 ----------
-  { id: 'e-class', kind: 'im', maker: '벤츠', model: 'E-클래스', gen: 'W213', trim: 'E350 4MATIC 익스클루시브', fuel: '가솔린', used: 4372, change: -0.01, newPrice: null },
-  { id: 'c-class', kind: 'im', maker: '벤츠', model: 'C-클래스', gen: 'W206', trim: 'C300 4MATIC AMG Line', fuel: '가솔린', used: 4072, change: -2.11, newPrice: null },
+  { id: 'e-class', kind: 'im', maker: '벤츠', model: 'E-클래스', gen: 'W213', trim: 'E350 4MATIC 익스클루시브', fuel: '가솔린', used: 4225, change: -3.35, newPrice: null },
+  { id: 'c-class', kind: 'im', maker: '벤츠', model: 'C-클래스', gen: 'W206', trim: 'C300 4MATIC AMG Line', fuel: '가솔린', used: 4022, change: -1.23, newPrice: null },
   // GLE 450 은 가솔린 모델이라 엔카 표의 '디젤' 표기 대신 가솔린으로 적었다
-  { id: 'gle', kind: 'im', maker: '벤츠', model: 'GLE-클래스', gen: 'W167', trim: 'GLE450 4MATIC', fuel: '가솔린', used: 7103, change: -2.22, newPrice: 12940, newSrc: 'gle' },
-  { id: 'bmw5', kind: 'im', maker: 'BMW', model: '5시리즈', gen: 'G30', trim: '520i M 스포츠', fuel: '가솔린', used: 3759, change: -0.6, newPrice: 7010, newSrc: 'bmw5' },
-  { id: 'bmw3', kind: 'im', maker: 'BMW', model: '3시리즈', gen: 'G20', trim: '320i M 스포츠', fuel: '가솔린', used: 3593, change: -0.18, newPrice: 6010, newSrc: 'bmw3' },
-  { id: 'x5', kind: 'im', maker: 'BMW', model: 'X5', gen: 'G05', trim: 'xDrive 30d xLine', fuel: '디젤', used: 6744, change: -0.7, newPrice: 11700, newSrc: 'x5', approx: true, newNote: '2023년 7월 부분변경 xDrive30d 시작가' },
-  { id: 'a6', kind: 'im', maker: '아우디', model: 'A6', gen: 'C8', trim: '45 TFSI 프리미엄', fuel: '가솔린', used: 3417, change: -0.48, newPrice: 7827, newSrc: 'a6' },
-  { id: 'q5', kind: 'im', maker: '아우디', model: 'Q5', gen: 'FY', trim: '45 TFSI 콰트로 프리미엄', fuel: '가솔린', used: 4225, change: -3.37, newPrice: null },
-  { id: 'xc60', kind: 'im', maker: '볼보', model: 'XC60', gen: '2세대', trim: 'B5 얼티메이트 브라이트', fuel: '가솔린', used: 4064, change: -1.55, newPrice: null },
-  { id: 'xc90', kind: 'im', maker: '볼보', model: 'XC90', gen: '2세대', trim: 'B6 얼티메이트 브라이트', fuel: '가솔린', used: 5704, change: 0.31, newPrice: 9510, newSrc: 'xc90' },
-  { id: 'countryman', kind: 'im', maker: '미니', model: '쿠퍼 컨트리맨', gen: '2세대', trim: '클래식', fuel: '가솔린', used: 2782, change: -2.67, newPrice: null },
-  { id: 'cayenne-coupe', kind: 'im', maker: '포르쉐', model: '카이엔 쿠페', gen: 'PO536', trim: '3.0 쿠페', fuel: '가솔린', used: 9942, change: -1.07, newPrice: 13780, newSrc: 'cayenne', approx: true, newNote: '2023년 8월 부분변경 출시가' },
-  { id: 'es300h', kind: 'im', maker: '렉서스', model: 'ES300h', gen: '7세대', trim: '이그제큐티브', fuel: '하이브리드', used: 5051, change: 0.45, newPrice: 6860, newSrc: 'es', approx: true, newNote: '뉴 ES300h 출시가 (2023년식도 같은 가격으로 판매)' },
-  { id: 'model3', kind: 'im', maker: '테슬라', model: '모델 3', gen: '', trim: '롱레인지 AWD', fuel: '전기', used: 4206, change: 1.51, newPrice: null },
-  { id: 'modely', kind: 'im', maker: '테슬라', model: '모델 Y', gen: '', trim: '롱레인지 AWD', fuel: '전기', used: 5104, change: -0.1, newPrice: 8500, newSrc: 'modelY', approx: true, newNote: '2023년 1월 인하 후 가격 (8,499만 9천 원), 이후 여러 번 바뀜' },
+  { id: 'gle', kind: 'im', maker: '벤츠', model: 'GLE-클래스', gen: 'W167', trim: 'GLE450 4MATIC', fuel: '가솔린', used: 6872, change: -3.26, newPrice: 12940, newSrc: 'gle' },
+  { id: 'bmw5', kind: 'im', maker: 'BMW', model: '5시리즈', gen: 'G30', trim: '520i M 스포츠', fuel: '가솔린', used: 3722, change: -0.97, newPrice: 7010, newSrc: 'bmw5' },
+  { id: 'bmw3', kind: 'im', maker: 'BMW', model: '3시리즈', gen: 'G20', trim: '320i M 스포츠', fuel: '가솔린', used: 3515, change: -2.18, newPrice: 6010, newSrc: 'bmw3' },
+  { id: 'x5', kind: 'im', maker: 'BMW', model: 'X5', gen: 'G05', trim: 'xDrive 30d xLine', fuel: '디젤', used: 6612, change: -1.95, newPrice: 11700, newSrc: 'x5', approx: true, newNote: '2023년 7월 부분변경 xDrive30d 시작가' },
+  { id: 'a6', kind: 'im', maker: '아우디', model: 'A6', gen: 'C8', trim: '45 TFSI 프리미엄', fuel: '가솔린', used: 3397, change: -0.57, newPrice: 7827, newSrc: 'a6' },
+  { id: 'q5', kind: 'im', maker: '아우디', model: 'Q5', gen: 'FY', trim: '45 TFSI 콰트로 프리미엄', fuel: '가솔린', used: 4158, change: -1.58, newPrice: null },
+  { id: 'xc60', kind: 'im', maker: '볼보', model: 'XC60', gen: '2세대', trim: 'B5 얼티메이트 브라이트', fuel: '가솔린', used: 4080, change: 0.38, newPrice: null },
+  { id: 'xc90', kind: 'im', maker: '볼보', model: 'XC90', gen: '2세대', trim: 'B6 얼티메이트 브라이트', fuel: '가솔린', used: 5457, change: -4.34, newPrice: 9510, newSrc: 'xc90' },
+  { id: 'countryman', kind: 'im', maker: '미니', model: '쿠퍼 컨트리맨', gen: '2세대', trim: '클래식', fuel: '가솔린', used: 2712, change: -2.53, newPrice: null },
+  { id: 'cayenne-coupe', kind: 'im', maker: '포르쉐', model: '카이엔 쿠페', gen: 'PO536', trim: '3.0 쿠페', fuel: '가솔린', used: 9861, change: -0.82, newPrice: 13780, newSrc: 'cayenne', approx: true, newNote: '2023년 8월 부분변경 출시가' },
+  { id: 'es300h', kind: 'im', maker: '렉서스', model: 'ES300h', gen: '7세대', trim: '이그제큐티브', fuel: '하이브리드', used: 5030, change: -0.43, newPrice: 6860, newSrc: 'es', approx: true, newNote: '뉴 ES300h 출시가 (2023년식도 같은 가격으로 판매)' },
+  { id: 'model3', kind: 'im', maker: '테슬라', model: '모델 3', gen: '', trim: '롱레인지 AWD', fuel: '전기', used: 4217, change: 0.24, newPrice: null },
+  { id: 'modely', kind: 'im', maker: '테슬라', model: '모델 Y', gen: '', trim: '롱레인지 AWD', fuel: '전기', used: 5094, change: -0.18, newPrice: 8500, newSrc: 'modelY', approx: true, newNote: '2023년 1월 인하 후 가격 (8,499만 9천 원), 이후 여러 번 바뀜' },
 ]
 
 // 3년 동안 사라진 돈(만 원)과 남은 비율. 신차 가격이 없으면 null

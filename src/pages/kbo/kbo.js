@@ -46,6 +46,8 @@ export const SOURCES = {
   noh_post: { label: '스포티비뉴스, 노시환 메이저리그 포스팅 불발·한화 복귀 보도 (2026.12.2)', url: 'https://www.spotvnews.co.kr/news/articleView.html?idxno=1022919' },
   fa27_koo: { label: '노컷뉴스, SSG 구자욱 8년 308억 원 FA 계약 발표 보도 (2026.12.3)', url: 'https://www.nocutnews.co.kr/news/6616611' },
   fa27_koo_dg: { label: '대구MBC, 구자욱 SSG행·노시환 계약 넘은 역대 최고액 보도 (2026.12.3)', url: 'https://dgmbc.com/NewsArticle/876831' },
+  fa27_won: { label: '스타뉴스, 삼성 원태인 4년 최대 195억 원 FA 계약 공식 발표 (2026.12.6)', url: 'https://www.starnewskorea.com/sports/2026/12/06/2026120609591130779' },
+  fa27_won_tf: { label: '더팩트, 원태인 투수 역대 최고액 계약 보도 (2026.12.6)', url: 'https://news.tf.co.kr/read/baseball/2397355.htm' },
   kbo_player: { label: 'KBO 선수 정보, 2026 연봉', url: 'https://www.koreabaseball.com/Player/Search.aspx' },
   minimum: { label: '스포츠조선, KBO 최저 연봉 규정 보도', url: 'https://v.daum.net/v/1v6ZnzkPzQ' },
 }
@@ -88,7 +90,7 @@ export const PLAYERS = [
   { name: '박세웅', team: 'lotte', pos: '투수', pay: 210000, note: '류현진과 함께 리그 연봉 공동 4위, 롯데 1위예요.', stats: { g: 27, w: 3, l: 9, sv: 0, hld: 0, ip: '147 1/3', so: 127, era: '4.64' }, tving: 64021, src: ['kbo_x', 'kbo_top'] },
   { name: '김광현', team: 'ssg', pos: '투수', pay: 150000, prev: 300000, stats: null, tving: 77829, src: ['kbo_player', 'ssg_kim'] },
   { name: '오지환', team: 'lg', pos: '내야수', pay: 140000, prev: 30000, history: { 2024: 30000, 2025: 30000, 2026: 140000 }, note: '야수 연봉 3위, LG 1위예요. 6년 FA 계약 3년째라 연봉이 크게 올랐어요.', stats: { g: 126, ab: 392, h: 95, hr: 14, rbi: 61, avg: '0.242' }, tving: 79109, src: ['kbo_x', 'lg_osen'] },
-  { name: '원태인', team: 'samsung', pos: '투수', pay: 100000, prev: 63000, note: '8년 차 선수 최고 연봉 기록이에요.', stats: { g: 26, w: 7, l: 9, sv: 0, hld: 0, ip: '145 1/3', so: 117, era: '4.52' }, tving: 69446, src: ['samsung'] },
+  { name: '원태인', team: 'samsung', pos: '투수', pay: 100000, prev: 63000, note: '8년 차 선수 최고 연봉 기록이에요. 시즌 뒤 FA로 2026년 12월 삼성과 4년 최대 195억 원(계약금 100억, 연봉 총액 80억, 인센티브 15억)에 재계약했어요. 연봉은 2027년 30억, 2028·2029년 20억, 2030년 10억 원이고, 류현진의 8년 170억 원을 넘은 KBO 투수 역대 최고액이에요.', stats: { g: 26, w: 7, l: 9, sv: 0, hld: 0, ip: '145 1/3', so: 117, era: '4.52' }, tving: 69446, src: ['samsung', 'fa27_won', 'fa27_won_tf'] },
   { name: '노시환', team: 'hanwha', pos: '내야수', pay: 100000, prev: 33000, note: '한화 연봉 재계약 선수 중 최고 인상액(약 203%)이에요. 2026년 2월 한화와 2027~2037년 11년 최대 307억 원(옵션 포함, 계약금·연봉 나눔은 비공개)의 비FA 다년계약을 맺었어요. 시즌 뒤 메이저리그 포스팅에 나섰지만 12월 2일 마감까지 계약하지 못해 이 계약이 그대로 시작돼요.', stats: { g: 127, ab: 505, h: 143, hr: 29, rbi: 96, avg: '0.283' }, tving: 69737, src: ['hanwha', 'noh_ext', 'noh_post'] },
   { name: '구창모', team: 'nc', pos: '투수', pay: 90000, prev: 10000, note: '2026 연봉 인상률 1위(800%)예요.', stats: { g: 29, w: 12, l: 8, sv: 0, hld: 0, ip: '163', so: 133, era: '4.03' }, tving: 65933, src: ['yang'] },
   { name: '홍창기', team: 'lg', pos: '외야수', pay: 52000, prev: 65000, stats: { g: 128, ab: 415, h: 99, hr: 0, rbi: 33, avg: '0.239' }, tving: 66108, src: ['lg'] },
