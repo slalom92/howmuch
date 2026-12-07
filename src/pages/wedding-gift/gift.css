@@ -1001,8 +1001,8 @@
 
 /* 절친 세부 질문 (관계에서 절친을 고르면 나온다) */
 .gift-sub {
-  margin: -4px 0 14px;
-  padding: 12px 14px 4px;
+  margin: 14px 0 4px;
+  padding: 14px 14px 16px;
   border-radius: 14px;
   background: var(--paper-tint, var(--seal-tint));
 }
@@ -1020,4 +1020,15 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--seal-ink, var(--seal));
+}
+/* 상자 안 첫 질문은 제목 바로 아래라 위 여백을 줄인다 */
+.gift-sub .gift-q:first-of-type {
+  padding-top: 8px;
+}
+/* 상자 맨 아래 안내 문구: 마지막 선택지와 띄우고 점선으로 나눈다 (기본 안내 문구의 음수 여백을 덮어쓴다) */
+.gift-sub > .gift-q__hint {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  line-height: 1.6;
 }
