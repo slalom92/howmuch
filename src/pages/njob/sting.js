@@ -58,8 +58,11 @@ export function badStings(r, salary) {
       (r.state.mode === 'moto' || r.state.mode === 'ebike'
         ? `기름값·충전비·보험료는 아직 안 뺐어요. 비 오는 날 콜이 몰려도 사고 한 번이면 한 달 수입이 수리비로 나가요`
         : `콜이 뜸한 시간엔 걷거나 페달만 밟고 **0원**이에요. 시간당 건수는 동네와 날씨에 따라 크게 달라요`),
-    r.job.kind !== 'delivery' && `한 달 **${n(r.weeklyHours * WEEKS_PER_MONTH)}시간** 더 일해서 버는 돈이 **${wonText(r.monthly)}**. 본업으로 치면 **${workText(r.monthly / myHourly)}**어치예요`,
-    (r.job.kind === 'delivery' || r.job.kind === 'tutor' || r.job.kind === 'freelance') &&
+    r.job.kind === 'daeri' &&
+      `콜 기다리는 시간은 **0원**이에요. 전화콜 업체를 쓰면 프로그램비·보험료로 하루 **1만 원 남짓**이 먼저 빠져요`,
+    r.job.id === 'taksong' && `차를 넘기고 돌아오는 대중교통비·톨비는 내 돈이에요. 복귀 콜을 못 잡으면 그 시간도 **0원**이에요`,
+    r.job.kind !== 'delivery' && r.job.kind !== 'daeri' && `한 달 **${n(r.weeklyHours * WEEKS_PER_MONTH)}시간** 더 일해서 버는 돈이 **${wonText(r.monthly)}**. 본업으로 치면 **${workText(r.monthly / myHourly)}**어치예요`,
+    ['delivery', 'daeri', 'tutor', 'lesson', 'freelance'].includes(r.job.kind) &&
       `프리랜서 수입이라 3.3%를 떼고, 다음 해 5월 종합소득세 신고도 해야 해요. 1년이면 **${wonText(r.yearly * 0.033)}**이 먼저 빠져요`,
   )
 }

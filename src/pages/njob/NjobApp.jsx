@@ -15,7 +15,7 @@ import HeroArt from '../../components/HeroArt.jsx'
 import { track } from '../../lib/analytics.js'
 import { useMyPay } from '../../lib/sting.js'
 import { NJOB } from '../../lib/menu.js'
-import { JOBS, CATS, SCHEDULES, HOURS, SHIFTS, DELIVERY_MODES, TUTOR_TYPES, MIN_WAGE, DELIVERY_FEE, calculate, fromSearch, toSearch, searchJobs, won } from './njob.js'
+import { JOBS, CATS, SCHEDULES, HOURS, SHIFTS, DELIVERY_MODES, TUTOR_TYPES, SPORTS, DAERI, MIN_WAGE, DELIVERY_FEE, calculate, fromSearch, toSearch, searchJobs, won } from './njob.js'
 import { goodStings, badStings, njobHero } from './sting.js'
 import NjobGuide from './NjobGuide.jsx'
 
@@ -132,6 +132,10 @@ function IncomeCard({ r }) {
           <li>
             배달 {won(DELIVERY_FEE)} × 시간당 {d.perHour}건 × {r.hours}시간 = 하루 약 {Math.round(d.trips)}건
           </li>
+        ) : r.job.kind === 'daeri' ? (
+          <li>
+            콜 평균 {won(DAERI.fare)} × 시간당 {DAERI.perHour}건 − 수수료 {Math.round(DAERI.fee * 100)}% = 1시간 {won(d.hourly)}
+          </li>
         ) : (
           <li>
             기본 {won(d.base)} ({won(d.hourly)} × {r.hours}시간)
@@ -142,7 +146,7 @@ function IncomeCard({ r }) {
         {r.holiday > 0 && <li>주휴수당 +{won(r.holiday)} (한 주에 한 번)</li>}
       </ul>
       <p className="nj-income__note">
-        주휴수당까지 넣으면 1시간에 <strong>{won(r.perHour)}</strong>, 2026년 최저시급({MIN_WAGE.toLocaleString('ko-KR')}원)의 <strong>{r.vsMin.toFixed(2)}배</strong>예요. 세금·보험 빼기 전이에요.
+        {r.holiday > 0 ? '주휴수당까지 넣으면 ' : ''}1시간에 <strong>{won(r.perHour)}</strong>, 2026년 최저시급({MIN_WAGE.toLocaleString('ko-KR')}원)의 <strong>{r.vsMin.toFixed(2)}배</strong>예요. 세금·보험 빼기 전이에요.
       </p>
     </section>
   )
@@ -195,6 +199,11 @@ export default function NjobApp({ initialSearch = '' }) {
       const next = { ...s, [k]: String(v) }
       // 일하는 때를 바꾸면 그 일정의 보통 하루 시간으로 맞춘다
       if (k === 'sch') next.h = String(SCHEDULES.find((x) => x.id === v).hours)
+      // 상하차처럼 보통 근무조가 정해진 부업은 그 근무조로 맞춘다
+      if (k === 'job') {
+        const j = JOBS.find((x) => x.id === v)
+        if (j?.shift) next.shift = j.shift
+      }
       return next
     })
     track('njob_pick', { [k]: String(v) })
@@ -259,7 +268,7 @@ export default function NjobApp({ initialSearch = '' }) {
           <div className="hero__text">
             <p className="hero__kicker">본업 말고 하나 더</p>
             <h1 className="hero__title">프로N잡러 계산기</h1>
-            <p className="hero__lede">쿠팡·컬리 물류센터, 배달, 야간 편의점, 과외까지. 부업과 일하는 때만 고르면 하루·한 주·한 달·1년에 얼마 버는지 보여 드려요.</p>
+            <p className="hero__lede">물류센터·상하차, 배달, 대리운전·탁송, 편의점, 과외, 골프·테니스 레슨까지. 부업과 일하는 때만 고르면 하루·한 주·한 달·1년에 얼마 버는지 보여 드려요.</p>
           </div>
           <HeroArt kind="jonber" />
         </section>
@@ -272,17 +281,21 @@ export default function NjobApp({ initialSearch = '' }) {
             {kind === 'logistics' && <Choices legend="근무조" name="shift" options={SHIFTS} value={r.state.shift} onChange={set('shift')} hint="밤 10시~아침 6시에 일한 시간은 시급의 50%를 더 받아요." />}
             {kind === 'delivery' && <Choices legend="배달 수단" name="mode" options={DELIVERY_MODES} value={r.state.mode} onChange={set('mode')} hint={`건당 ${DELIVERY_FEE.toLocaleString('ko-KR')}원 × 시간당 건수로 어림해요.`} />}
             {kind === 'tutor' && <Choices legend="과외 형태" name="tutor" options={TUTOR_TYPES} value={r.state.tutor} onChange={set('tutor')} />}
+            {kind === 'lesson' && (
+              <Choices legend="종목" name="sport" options={SPORTS} value={r.state.sport} onChange={set('sport')} hint="골프·테니스는 직접 받는 개인 레슨비, 나머지는 센터 강사 시급이에요." />
+            )}
+            {kind === 'daeri' && <p className="nj-hint">콜은 밤 9시~새벽 2시에 몰려요. 평일 저녁이나 주말 밤을 골라 보세요.</p>}
             <Choices
               legend="언제 일하나요?"
               name="sch"
               options={SCHEDULES}
               value={sch.id}
               onChange={set('sch')}
-              hint={(kind === 'tutor' || kind === 'freelance') && r.hours > 4 ? '과외·레슨은 보통 하루 2~4시간이에요. 하루 시간을 줄여 보세요.' : undefined}
+              hint={(kind === 'tutor' || kind === 'lesson') && r.hours > 4 && r.state.sport !== 'ski' ? '과외·레슨은 보통 하루 2~4시간이에요. 하루 시간을 줄여 보세요.' : undefined}
             />
             {!sch.fixed && (
               <Choices
-                legend={kind === 'delivery' ? '하루 배달 시간' : '하루 몇 시간'}
+                legend={kind === 'delivery' ? '하루 배달 시간' : kind === 'daeri' ? '하루 운행 시간' : '하루 몇 시간'}
                 name="h"
                 options={HOURS}
                 value={r.state.h}

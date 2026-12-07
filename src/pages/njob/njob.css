@@ -127,7 +127,8 @@
 
 .nj-income__grid dd {
   margin: 2px 0 0;
-  font-size: 17px;
+  font-size: 16px;
+  white-space: nowrap;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;

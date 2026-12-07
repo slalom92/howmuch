@@ -1,12 +1,12 @@
 // 프로N잡러 계산기 아래 안내 (계산 방법, 부업별 기준, 자주 묻는 질문, 출처)
-import { FAQ, SOURCES, JOBS, MIN_WAGE, NEXT_MIN_WAGE, DELIVERY_FEE, DELIVERY_MODES, TUTOR_TYPES, AS_OF } from './njob.js'
+import { FAQ, SOURCES, JOBS, MIN_WAGE, NEXT_MIN_WAGE, DELIVERY_FEE, DELIVERY_MODES, TUTOR_TYPES, SPORTS, DAERI, AS_OF } from './njob.js'
 
 const won = (v) => `${v.toLocaleString('ko-KR')}원`
 
 // ad: 첫 카드(이렇게 계산했어요) 다음에 넣을 광고. 모바일 본문 중간 광고 자리
 export default function NjobGuide({ ad = null }) {
   const used = [...new Set(JOBS.flatMap((j) => j.src))]
-  const lesson = JOBS.find((j) => j.id === 'lesson')
+  const job = (id) => JOBS.find((j) => j.id === id)
   return (
     <article className="kbo-guide">
       <section className="kbo-card">
@@ -33,16 +33,25 @@ export default function NjobGuide({ ad = null }) {
         <h2 className="kbo-card__title">부업별 기준</h2>
         <ul className="kbo-how">
           <li>
-            <strong>물류센터·편의점·식당</strong> 2026년 최저시급 {won(MIN_WAGE)}. 2027년 1월부터는 {won(NEXT_MIN_WAGE)}이에요. 실제 공고는 센터·공정마다 수당이 붙어 더 높은 경우가 많아요(쿠팡 일급 100,620원, 컬리 일급 124,890원 공고).
+            <strong>물류센터·상하차·편의점·식당</strong> 2026년 최저시급 {won(MIN_WAGE)}. 2027년 1월부터는 {won(NEXT_MIN_WAGE)}이에요. 실제 공고는 센터·공정마다 수당이 붙어 더 높은 경우가 많아요(쿠팡 일급 100,620원, 컬리 일급 124,890원, 택배 허브 야간 기본 일급 134,160원 공고). 상하차는 보통 야간조라 처음부터 야간조로 계산해요.
+          </li>
+          <li>
+            <strong>웨딩홀</strong> 주말 예식 도우미 공고 시급 {won(job('wedding').wage)}(11,000~14,000원)에 주휴수당을 더했어요.
           </li>
           <li>
             <strong>배달</strong> 건당 {won(DELIVERY_FEE)} × 시간당 건수({DELIVERY_MODES.map((m) => `${m.label} ${m.perHour}건`).join(', ')}). 돈미터가 정한 가정값이고, 기름값·보험료·장비값은 빼지 않았어요.
           </li>
           <li>
+            <strong>대리운전</strong> 콜 평균 {won(DAERI.fare)} × 시간당 {DAERI.perHour}건에서 수수료 {Math.round(DAERI.fee * 100)}%를 빼 시간당 {won(DAERI.fare * DAERI.perHour * (1 - DAERI.fee))}. 콜 기다리는 시간을 넣은 돈미터 가정값이고, 프로그램비·보험료는 빼지 않았어요.
+          </li>
+          <li>
+            <strong>탁송</strong> 개인 탁송 기사 공고의 하루 15만~17만 원(10시간)을 시간당 {won(job('taksong').wage)}으로 바꿨어요. 복귀 교통비·톨비는 빼지 않았어요.
+          </li>
+          <li>
             <strong>과외</strong> 실제 모집 공고 시급으로 {TUTOR_TYPES.map((t) => `${t.label} ${won(t.wage)}`).join(', ')}을 썼어요.
           </li>
           <li>
-            <strong>스포츠 레슨</strong> 수영 강사 모집 공고와 숨고 평균 강습비를 바탕으로 시간당 {won(lesson.wage)}이에요.
+            <strong>스포츠 레슨</strong> {SPORTS.map((sp) => `${sp.label} ${won(sp.wage)}`).join(', ')}. 골프·테니스는 숨고 개인 레슨 평균 수강료, 나머지는 센터·강습팀 모집 공고 시급이에요.
           </li>
         </ul>
       </section>
