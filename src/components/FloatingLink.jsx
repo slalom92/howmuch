@@ -175,6 +175,18 @@ export function SubscriptionIcon() {
   )
 }
 
+// 핫이슈 계산기: 속보 화면 + 불꽃
+export function HotIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect x="3" y="6" width="22" height="16" rx="2.5" strokeWidth="2" style={{ fill: 'var(--paper)', stroke: 'var(--seal)' }} />
+      <path d="M7 12h9M7 16.5h6" fill="none" strokeWidth="2" strokeLinecap="round" style={{ stroke: 'var(--seal)' }} />
+      <path d="M11 26h6" fill="none" strokeWidth="2" strokeLinecap="round" style={{ stroke: 'var(--seal)' }} />
+      <path d="M24 29c-3 0-5-2-5-4.6 0-2.4 1.8-3.6 2.6-5.6.5 1.4 1.3 2 2 2.2-.2-1.8.4-3.6 2-5 0 2.4 3.4 4.2 3.4 8.2 0 2.8-2 4.8-5 4.8z" strokeWidth="1.6" strokeLinejoin="round" style={{ fill: 'var(--seal-tint)', stroke: 'var(--seal)' }} />
+    </svg>
+  )
+}
+
 // 프로N잡러 계산기: 겹쳐 든 사원증 두 장 + 더하기 동전
 export function NjobIcon() {
   return (

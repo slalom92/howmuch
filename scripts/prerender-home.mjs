@@ -1,4 +1,4 @@
-// 빌드 뒤 각 계산기 페이지(dist/youtuber/, dist/wedding-gift/, dist/kbo/, dist/klpga/, dist/kpga/, dist/pga/, dist/lpga/, dist/apt/, dist/jonber/, dist/survive/, dist/commute/, dist/car/, dist/subscription/, dist/njob/, dist/guess/, dist/money-test/ 의 index.html)에 첫 화면 HTML을 미리 채운다.
+// 빌드 뒤 각 계산기 페이지(dist/youtuber/, dist/wedding-gift/, dist/kbo/, dist/klpga/, dist/kpga/, dist/pga/, dist/lpga/, dist/apt/, dist/jonber/, dist/survive/, dist/commute/, dist/car/, dist/subscription/, dist/njob/, dist/hot/, dist/guess/, dist/money-test/ 의 index.html)에 첫 화면 HTML을 미리 채운다.
 // (사이트 첫 화면 dist/index.html 은 계산기를 고르는 정적 페이지라 채울 것이 없다)
 //
 // SPA는 처음 받는 HTML이 <div id="root"></div> 뿐이라, 자바스크립트를 실행하지 않는
@@ -31,6 +31,7 @@ const PAGES = [
   { name: '자차 계산기', entry: 'src/pages/car/entry-server.jsx', html: 'dist/car/index.html' },
   { name: '월 구독료 계산기', entry: 'src/pages/subscription/entry-server.jsx', html: 'dist/subscription/index.html' },
   { name: '프로N잡러 계산기', entry: 'src/pages/njob/entry-server.jsx', html: 'dist/njob/index.html' },
+  { name: '핫이슈 계산기', entry: 'src/pages/hot/entry-server.jsx', html: 'dist/hot/index.html' },
   { name: '이거 얼마게?', entry: 'src/pages/guess/entry-server.jsx', html: 'dist/guess/index.html' },
   { name: '돈 성향 테스트', entry: 'src/pages/money-test/entry-server.jsx', html: 'dist/money-test/index.html' },
 ]

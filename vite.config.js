@@ -55,6 +55,7 @@ export default defineConfig(({ mode }) => {
     //   /car/           → car/index.html (자차 계산기)
     //   /subscription/  → subscription/index.html (월 구독료 계산기)
     //   /njob/          → njob/index.html (프로N잡러 계산기)
+    //   /hot/           → hot/index.html (핫이슈 계산기, 이슈는 src/pages/hot/issues.js)
     //   /money-test/    → money-test/index.html (돈 성향 테스트, 12문항 16유형)
     //   /guess/         → guess/index.html (이거 얼마게? 하루 5문제 가격 맞히기, 아파트 문제는 npm run guess 로 만든다)
     build: {
@@ -75,6 +76,7 @@ export default defineConfig(({ mode }) => {
           car: fileURLToPath(new URL('./car/index.html', import.meta.url)),
           subscription: fileURLToPath(new URL('./subscription/index.html', import.meta.url)),
           njob: fileURLToPath(new URL('./njob/index.html', import.meta.url)),
+          hot: fileURLToPath(new URL('./hot/index.html', import.meta.url)),
           guess: fileURLToPath(new URL('./guess/index.html', import.meta.url)),
           moneyTest: fileURLToPath(new URL('./money-test/index.html', import.meta.url)),
         },

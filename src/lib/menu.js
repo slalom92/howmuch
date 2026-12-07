@@ -16,6 +16,7 @@ export const SUBSCRIPTION = '/subscription/'
 export const GUESS = '/guess/'
 export const MONEY_TEST = '/money-test/'
 export const NJOB = '/njob/'
+export const HOT = '/hot/'
 
 // 좁은 화면에서 "메뉴"를 누르면 보이는 전체 목록
 export const MENU = [
@@ -34,6 +35,7 @@ export const MENU = [
   { href: CAR, label: '자차 계산기' },
   { href: SUBSCRIPTION, label: '월 구독료 계산기' },
   { href: NJOB, label: '프로N잡러 계산기' },
+  { href: HOT, label: '핫이슈 계산기' },
   { href: GUESS, label: '이거 얼마게?' },
   { href: MONEY_TEST, label: '돈 성향 테스트' },
   { href: '/channel/', label: '유튜버별 수익' },
@@ -56,6 +58,7 @@ export const MENU_MINE = [
   { href: WEDDING_GIFT, label: '축의금 계산기', desc: '관계별로 얼마 낼까' },
 ]
 export const MENU_OTHERS = [
+  { href: HOT, label: '핫이슈 계산기' },
   { href: YOUTUBER, label: '유튜버 수익' },
   { href: KBO, label: '프로야구 연봉' },
   { href: GUESS, label: '이거 얼마게? 퀴즈' },
