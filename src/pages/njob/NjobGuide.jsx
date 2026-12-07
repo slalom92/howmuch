@@ -1,0 +1,89 @@
+// 프로N잡러 계산기 아래 안내 (계산 방법, 부업별 기준, 자주 묻는 질문, 출처)
+import { FAQ, SOURCES, JOBS, MIN_WAGE, NEXT_MIN_WAGE, DELIVERY_FEE, DELIVERY_MODES, TUTOR_TYPES, AS_OF } from './njob.js'
+
+const won = (v) => `${v.toLocaleString('ko-KR')}원`
+
+// ad: 첫 카드(이렇게 계산했어요) 다음에 넣을 광고. 모바일 본문 중간 광고 자리
+export default function NjobGuide({ ad = null }) {
+  const used = [...new Set(JOBS.flatMap((j) => j.src))]
+  const lesson = JOBS.find((j) => j.id === 'lesson')
+  return (
+    <article className="kbo-guide">
+      <section className="kbo-card">
+        <h2 className="kbo-card__title">이렇게 계산했어요</h2>
+        <ul className="kbo-how">
+          <li>
+            <strong>하루 수입</strong> 시급 × 하루 일한 시간. 물류센터는 밤 10시~아침 6시에 걸친 시간과 하루 8시간을 넘긴 시간에 시급의 50%를 더했어요.
+          </li>
+          <li>
+            <strong>한 주 수입</strong> 하루 수입 × 한 주에 일하는 날. 근로계약을 맺는 물류센터·편의점·식당은 한 주 15시간 이상이면 주휴수당(주 근로시간 ÷ 40 × 8시간 × 시급)을 더했어요.
+          </li>
+          <li>
+            <strong>한 달·1년</strong> 1년은 365일 ÷ 7 = 약 52.1주, 한 달은 그 12분의 1(약 4.3주)로 바꿨어요. 쉬는 주 없이 꾸준히 했을 때예요.
+          </li>
+          <li>
+            <strong>본업과 비교</strong> 긁는 카드는 고른 본업 연봉의 실수령액을 12로 나눈 월급, 209시간으로 나눈 시급과 맞대 봤어요.
+          </li>
+        </ul>
+      </section>
+
+      {ad}
+
+      <section className="kbo-card">
+        <h2 className="kbo-card__title">부업별 기준</h2>
+        <ul className="kbo-how">
+          <li>
+            <strong>물류센터·편의점·식당</strong> 2026년 최저시급 {won(MIN_WAGE)}. 2027년 1월부터는 {won(NEXT_MIN_WAGE)}이에요. 실제 공고는 센터·공정마다 수당이 붙어 더 높은 경우가 많아요(쿠팡 일급 100,620원, 컬리 일급 124,890원 공고).
+          </li>
+          <li>
+            <strong>배달</strong> 건당 {won(DELIVERY_FEE)} × 시간당 건수({DELIVERY_MODES.map((m) => `${m.label} ${m.perHour}건`).join(', ')}). 돈미터가 정한 가정값이고, 기름값·보험료·장비값은 빼지 않았어요.
+          </li>
+          <li>
+            <strong>과외</strong> 실제 모집 공고 시급으로 {TUTOR_TYPES.map((t) => `${t.label} ${won(t.wage)}`).join(', ')}을 썼어요.
+          </li>
+          <li>
+            <strong>스포츠 레슨</strong> 수영 강사 모집 공고와 숨고 평균 강습비를 바탕으로 시간당 {won(lesson.wage)}이에요.
+          </li>
+        </ul>
+      </section>
+
+      <section className="kbo-card">
+        <h2 className="kbo-card__title">자주 묻는 질문</h2>
+        <div className="kbo-faq">
+          {FAQ.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="kbo-card kbo-sources">
+        <h2 className="kbo-card__title">더 읽어 보기</h2>
+        <ul>
+          <li>
+            <a href="/guide/take-home-pay/">연봉 실수령액은 어떻게 정해질까: 2026년 4대보험과 소득세</a>
+          </li>
+          <li>
+            <a href="/jonber/">월급 분당 계산기: 내 1시간은 얼마일까</a>
+          </li>
+        </ul>
+      </section>
+
+      <section className="kbo-card kbo-sources">
+        <h2 className="kbo-card__title">출처</h2>
+        <ul>
+          {used.map((id) => (
+            <li key={id}>
+              <a href={SOURCES[id].url} target="_blank" rel="noopener noreferrer">
+                {SOURCES[id].label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>{AS_OF}에 정리했어요. 공고와 배달 단가는 지역·시기·플랫폼에 따라 달라요.</p>
+      </section>
+    </article>
+  )
+}

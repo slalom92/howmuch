@@ -15,6 +15,7 @@ export const CAR = '/car/'
 export const SUBSCRIPTION = '/subscription/'
 export const GUESS = '/guess/'
 export const MONEY_TEST = '/money-test/'
+export const NJOB = '/njob/'
 
 // 좁은 화면에서 "메뉴"를 누르면 보이는 전체 목록
 export const MENU = [
@@ -32,6 +33,7 @@ export const MENU = [
   { href: COMMUTE, label: '직주근접 계산기' },
   { href: CAR, label: '자차 계산기' },
   { href: SUBSCRIPTION, label: '월 구독료 계산기' },
+  { href: NJOB, label: '프로N잡러 계산기' },
   { href: GUESS, label: '이거 얼마게?' },
   { href: MONEY_TEST, label: '돈 성향 테스트' },
   { href: '/channel/', label: '유튜버별 수익' },
@@ -45,6 +47,7 @@ export const MENU = [
 // 계산기 화면은 src/components/SiteMenu.jsx, 정적 페이지(index.html, public/**/index.html)는 scripts/sync-menu.mjs 가 이 목록으로 그린다
 export const MENU_MINE = [
   { href: JONBER, label: '월급 분당 계산기', desc: '내 시급으로 커피·치킨은 몇 분' },
+  { href: NJOB, label: '프로N잡러 계산기', desc: '부업으로 한 달·1년에 얼마' },
   { href: SURVIVE, label: '존버 계산기', desc: '월급 한 번으로 며칠 버틸까' },
   { href: CAR, label: '자차 계산기', desc: '내 연봉에 맞는 차와 3년 감가' },
   { href: SUBSCRIPTION, label: '월 구독료 계산기', desc: '구독료는 월급의 몇 %일까' },
@@ -81,7 +84,7 @@ export const MENU_HELP = [
 export const HEADER_LINK = { href: '/news/', label: '오늘의 돈 뉴스' }
 
 // (예전) 유튜버 수익 계산기 쪽 넓은 화면에서 줄지어 보이던 링크
-export const YOUTUBER_LINKS = MENU.slice(16)
+export const YOUTUBER_LINKS = MENU.slice(MENU.findIndex((m) => m.href === '/channel/'))
 
 // 바닥글: 골프 4개 투어는 한 줄로 묶는다 ({ children } 이 있는 항목, src/components/FooterLinks.jsx)
 const GOLF_HREFS = MENU_GOLF.map((g) => g.href)

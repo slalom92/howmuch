@@ -38,7 +38,8 @@ const FIXED_SIZES = {
 const PLACEHOLDER = { top: '상단 배너', mid: '본문 중간 광고', rail: '좌우 배너', anchor: '하단 고정 광고' }
 
 function useMedia(query) {
-  const [on, setOn] = useState(() => window.matchMedia(query).matches)
+  // 서버에서 미리 그릴 때는 window 가 없으니 좁은 화면으로 친다 (화면이 뜬 뒤 effect 가 바로 맞춘다)
+  const [on, setOn] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
   useEffect(() => {
     const mq = window.matchMedia(query)
     const change = () => setOn(mq.matches)

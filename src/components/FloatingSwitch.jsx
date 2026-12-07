@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { track } from '../lib/analytics.js'
-import { YOUTUBER, WEDDING_GIFT, KBO, KLPGA, APT, JONBER, SURVIVE, COMMUTE, CAR, SUBSCRIPTION, GUESS, MONEY_TEST } from '../lib/menu.js'
-import { CreatorIncomeIcon, GiftEnvelopeIcon, BaseballIcon, GolfIcon, HouseIcon, ClockIcon, CalendarIcon, SubwayIcon, CarIcon, SubscriptionIcon, GuessIcon, MoneyTestIcon } from './FloatingLink.jsx'
+import { YOUTUBER, WEDDING_GIFT, KBO, KLPGA, APT, JONBER, SURVIVE, COMMUTE, CAR, SUBSCRIPTION, GUESS, MONEY_TEST, NJOB } from '../lib/menu.js'
+import { CreatorIncomeIcon, GiftEnvelopeIcon, BaseballIcon, GolfIcon, HouseIcon, ClockIcon, CalendarIcon, SubwayIcon, CarIcon, SubscriptionIcon, GuessIcon, MoneyTestIcon, NjobIcon } from './FloatingLink.jsx'
 
-// 돈미터 콘텐츠(이거 얼마게?, 돈 성향 테스트, 유튜버 수익, 축의금, 야구선수 연봉, 골프선수 상금, 연봉 모아 집 사기, 월급 분당 계산기, 존버 계산기, 직주근접 계산기, 자차 계산기, 월 구독료 계산기)를 오가는 떠 있는 버튼 (오른쪽 아래, 하단 고정 광고 위)
+// 돈미터 콘텐츠(이거 얼마게?, 돈 성향 테스트, 유튜버 수익, 축의금, 야구선수 연봉, 골프선수 상금, 연봉 모아 집 사기, 월급 분당 계산기, 존버 계산기, 직주근접 계산기, 자차 계산기, 월 구독료 계산기, 프로N잡러 계산기)를 오가는 떠 있는 버튼 (오른쪽 아래, 하단 고정 광고 위)
 // 누르면 위로 목록이 펼쳐진다. 모양은 FloatingLink(.float-link)를 그대로 쓰고, 목록만 .float-switch__menu 로 더한다.
 // 아래로 스크롤하는 동안은 아이콘만 남기고 접어 본문을 덜 가린다.
 //
@@ -11,6 +11,7 @@ import { CreatorIncomeIcon, GiftEnvelopeIcon, BaseballIcon, GolfIcon, HouseIcon,
 
 // badge: 'HOT' 은 직접 적는다. since(공개일, 한국 날짜)가 있으면 공개일 포함 7일 동안 NEW 를 붙인다 (홈 화면 아이콘과 같은 기준)
 export const APPS = [
+  { href: NJOB, title: '프로N잡러 계산기', short: 'N잡', sub: '부업으로 한 달·1년에 얼마', Icon: NjobIcon, since: '2026-12-07' },
   { href: GUESS, title: '이거 얼마게?', short: '얼마게', sub: '오늘의 가격 맞히기 퀴즈', Icon: GuessIcon, since: '2026-11-30' },
   { href: MONEY_TEST, title: '돈 성향 테스트', short: '돈 성향', sub: '나는 어떤 돈 유형일까', Icon: MoneyTestIcon, since: '2026-11-30' },
   { href: YOUTUBER, title: '유튜버 수익 보기', short: '유튜버', sub: '한 달 광고 수익 계산', Icon: CreatorIncomeIcon, badge: 'HOT' },

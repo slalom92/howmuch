@@ -3,6 +3,7 @@
 // - lines: [{ text: '**굵게** 섞인 문장', plain: '공유용 글자' }]. 첫 문장부터 보여 주고 "다른 걸로 긁기"로 넘긴다.
 // - pay: 연봉 고르는 칸이 없는 계산기에서 넘기면 "연봉 ○○ 기준" 옆에 바꾸기 칸이 생긴다 ({ salary, onChange, basis }).
 // - basis: 연봉 칸 대신 보여 줄 짧은 기준 글 (연봉을 이미 고르는 계산기)
+// - label, tone: 한 화면에 긁는 카드를 둘 이상 둘 때 카드 위 이름과 색 ('good' 은 기본 색, 'bad' 는 먹색)
 import { useEffect, useRef, useState } from 'react'
 import { track } from '../lib/analytics.js'
 import { SALARIES } from '../lib/salary.js'
@@ -20,7 +21,7 @@ function Claw() {
   )
 }
 
-export default function Sting({ page, lines, pay, basis }) {
+export default function Sting({ page, lines, pay, basis, label, tone }) {
   const [i, setI] = useState(0)
   const [msg, setMsg] = useState('')
   const [scratch, setScratch] = useState(false)
@@ -60,8 +61,9 @@ export default function Sting({ page, lines, pay, basis }) {
   }
 
   return (
-    <section className={`sting${scratch ? ' is-scratch' : ''}`} aria-label="긁는 한 줄">
+    <section className={`sting${tone ? ` sting--${tone}` : ''}${scratch ? ' is-scratch' : ''}`} aria-label={label || '긁는 한 줄'}>
       <Claw />
+      {label && <p className="sting__label">{label}</p>}
       <p className="sting__line" aria-live="polite">
         <Bold text={line.text} />
       </p>

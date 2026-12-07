@@ -175,6 +175,20 @@ export function SubscriptionIcon() {
   )
 }
 
+// 프로N잡러 계산기: 겹쳐 든 사원증 두 장 + 더하기 동전
+export function NjobIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect x="9" y="3.5" width="15" height="19" rx="2.5" strokeWidth="1.8" style={{ fill: 'var(--paper)', stroke: 'var(--seal)' }} />
+      <rect x="4" y="7.5" width="15" height="19" rx="2.5" strokeWidth="2" style={{ fill: 'var(--paper)', stroke: 'var(--seal)' }} />
+      <circle cx="11.5" cy="14" r="2.6" strokeWidth="1.6" style={{ fill: 'none', stroke: 'var(--seal)' }} />
+      <path d="M7.5 21.5c.7-2.2 2.2-3.3 4-3.3s3.3 1.1 4 3.3" fill="none" strokeWidth="1.6" strokeLinecap="round" style={{ stroke: 'var(--seal)' }} />
+      <circle cx="23.5" cy="23.5" r="5.5" strokeWidth="1.6" style={{ fill: 'var(--seal-tint)', stroke: 'var(--seal)' }} />
+      <path d="M23.5 21v5M21 23.5h5" fill="none" strokeWidth="1.6" strokeLinecap="round" style={{ stroke: 'var(--seal)' }} />
+    </svg>
+  )
+}
+
 // 이거 얼마게?: 가격표 상자 + 물음표 동전
 export function GuessIcon() {
   return (

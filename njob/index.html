@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 색 테마: 화면이 그려지기 전에 정해야 색이 번쩍이지 않는다 -->
+    <script src="/theme.js"></script>
+    <script src="/partners.js"></script>
+    <link rel="stylesheet" href="/themes.css" />
+    <title>프로N잡러 계산기 – 쿠팡 물류센터·배달·편의점·과외 부업 수입 계산 | 돈미터</title>
+    <meta name="description" content="쿠팡·컬리 물류센터, 배민·쿠팡이츠 배달(오토바이·자전거·킥보드·도보), 야간 편의점, 식당, 과외, 스포츠 레슨 중 부업과 일하는 때(주말만, 평일 저녁, 9 to 6)를 고르면 하루·한 주·한 달·1년 수입을 2026년 최저시급과 주휴수당으로 계산해 주는 무료 계산기예요." />
+    <meta name="keywords" content="N잡 계산기, 부업 수입 계산, 쿠팡 물류센터 일당, 컬리 알바 일급, 배민 커넥트 수입, 쿠팡이츠 도보 배달 수입, 편의점 야간 알바, 주휴수당 계산, 과외 시급, 최저시급 2026" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://donmeter.com/njob/" />
+    <meta name="theme-color" content="#e7ebf0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="돈미터" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://donmeter.com/njob/" />
+    <meta property="og:title" content="주말마다 쿠팡 알바하면 1년에 1,033만 원? | 돈미터" />
+    <meta property="og:description" content="물류센터, 배달, 편의점, 과외까지. 부업과 일하는 때만 고르면 하루·한 달·1년 수입과 그 돈이 가진 의미를 긁어 드려요." />
+    <meta property="og:image" content="https://donmeter.com/og/jonber-v4.png" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="800" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="주말마다 쿠팡 알바하면 1년에 1,033만 원? | 돈미터" />
+    <meta name="twitter:description" content="물류센터, 배달, 편의점, 과외까지. 부업과 일하는 때만 고르면 하루·한 달·1년 수입과 그 돈이 가진 의미를 긁어 드려요." />
+    <meta name="twitter:image" content="https://donmeter.com/og/jonber-v4.png" />
+    <!-- FAQ 문구는 src/pages/njob/njob.js 의 FAQ 와 같게 유지한다. og 이미지는 전용 이미지가 생기기 전까지 월급 분당 계산기 것을 쓴다 -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://donmeter.com/njob/#app",
+      "name": "프로N잡러 계산기 – 돈미터",
+      "url": "https://donmeter.com/njob/",
+      "description": "물류센터, 배달, 편의점, 식당, 과외, 스포츠 레슨 같은 부업과 근무 일정을 고르면 2026년 최저시급, 주휴·야간·연장 가산, 실제 모집 공고 시급으로 하루·한 주·한 달·1년 부업 수입을 어림해 보여 주는 무료 서비스입니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "isPartOf": {
+        "@id": "https://donmeter.com/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부업 수입은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "하루 일당 × 한 주에 일하는 날로 한 주 수입을 만들고, 1년은 52.1주, 한 달은 그 12분의 1로 바꿨어요. 근로계약을 맺는 물류센터·편의점·식당은 주 15시간 이상이면 주휴수당을 더했어요. 모두 세금과 4대보험을 빼기 전 금액이에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물류센터 야간조는 왜 더 많이 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쿠팡·컬리 같은 물류센터는 5인 이상 사업장이라 밤 10시부터 아침 6시까지 일하면 시급의 50%를, 하루 8시간을 넘겨 일하면 넘긴 시간에 50%를 더 줘야 해요. 그래서 같은 8시간이라도 야간조 일당이 주간조보다 4만 원 넘게 많아요. 센터·공정마다 수당과 프로모션이 따로 붙어 실제 공고 금액은 더 높을 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배달 수입은 어떻게 어림했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건당 배달료 3,500원 × 시간당 건수로 계산했어요. 배민 한집배달 기본 운임이 서울 2,500원이고 거리·날씨에 따라 더 받는 점을 생각한 가정값이에요. 시간당 건수는 오토바이 3.5건, 전기자전거·킥보드 2.5건, 자전거 2건, 도보 1.5건으로 잡았어요. 묶음배달·프로모션이 붙으면 더 벌고, 기름값·보험료·장비값은 빼지 않았어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "편의점 야간 알바는 야간수당을 안 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상시 근로자가 5명 미만인 사업장은 야간·연장 가산수당을 주지 않아도 돼요. 편의점은 대부분 여기에 해당해 최저시급으로 계산했어요. 5인 이상 매장이라면 밤 10시~아침 6시 근무에 50%를 더 받아요. 주휴수당은 사업장 규모와 상관없이 주 15시간 이상이면 받아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세금은 얼마나 빠지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배달·과외·레슨처럼 프리랜서로 받는 돈은 보통 3.3%를 떼고 받고, 다음 해 5월 종합소득세 신고 때 본업 소득과 합쳐 정산해요. 일용직은 하루 15만 원까지 소득세가 거의 없어요. 본업이 있는 직장인은 부업 소득이 생기면 건강보험료가 더 나올 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년에는 얼마나 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일부터 최저시급이 10,700원으로 380원(3.7%) 올라요. 최저시급으로 계산하는 물류센터·편의점·식당 수입도 같은 비율로 늘어나요."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin />
+    <script src="/ga.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956832994874539"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/pages/njob/main.jsx"></script>
+  </body>
+</html>
