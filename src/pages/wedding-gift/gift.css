@@ -1032,3 +1032,14 @@
   border-top: 1px dashed var(--rule);
   line-height: 1.6;
 }
+
+/* 지역 안내 (부산·울산·경상 답례금 문화 등) */
+.gift-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--paper-tint, var(--seal-tint));
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}

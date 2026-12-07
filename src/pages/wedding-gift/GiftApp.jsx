@@ -301,6 +301,7 @@ export default function GiftApp() {
                 <Choices legend="몇 명이 가나요?" name="n" options={PARTY} value={s.n} onChange={(v) => set('n')(Number(v))} hint="나를 포함해 식사하는 사람 수예요." />
                 <Choices legend="예식장은 어디인가요?" name="venue" options={VENUES} value={s.venue} onChange={set('venue')} />
                 <Choices legend="어느 지역인가요?" name="region" options={REGIONS} value={s.region} onChange={set('region')} />
+                {result.region.note && <p className="gift-note">{result.region.note}</p>}
               </>
             )}
             <Choices
