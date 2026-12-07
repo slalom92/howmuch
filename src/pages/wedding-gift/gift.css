@@ -998,3 +998,26 @@
     display: none;
   }
 }
+
+/* 절친 세부 질문 (관계에서 절친을 고르면 나온다) */
+.gift-sub {
+  margin: -4px 0 14px;
+  padding: 12px 14px 4px;
+  border-radius: 14px;
+  background: var(--paper-tint, var(--seal-tint));
+}
+.gift-sub__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.gift-sub__title span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--seal-ink, var(--seal));
+}

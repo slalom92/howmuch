@@ -11,7 +11,7 @@ import ResultNote from '../../components/ResultNote.jsx'
 import HeroArt from '../../components/HeroArt.jsx'
 import StingHero from '../../components/StingHero.jsx'
 import { MENU, YOUTUBER, KBO, KLPGA } from '../../lib/menu.js'
-import { RELATIONS, REGIONS, VENUES, PARTY, RECEIVED, DEFAULTS, calculate, fromSearch, toSearch, normalize } from './gift.js'
+import { RELATIONS, REGIONS, VENUES, PARTY, RECEIVED, MARRIED, BESTIE_YEARS, YES_NO, DEFAULTS, calculate, fromSearch, toSearch, normalize } from './gift.js'
 import GiftGuide from './GiftGuide.jsx'
 import SiteMenu from '../../components/SiteMenu.jsx'
 import FooterLinks from '../../components/FooterLinks.jsx'
@@ -30,7 +30,7 @@ const SLOTS = {
 
 const PATH = '/wedding-gift/'
 const DEFAULT_QUERY = toSearch(normalize(DEFAULTS))
-const GIFT_KEYS = ['rel', 'go', 'n', 'venue', 'region', 'got']
+const GIFT_KEYS = ['rel', 'go', 'n', 'venue', 'region', 'got', 'married', 'yrs', 'pa', 'sl']
 
 // 넓은 화면에 줄지어 보일 링크와, 좁은 화면의 "메뉴" 목록
 const GIFT_MENU = [
@@ -192,7 +192,7 @@ export default function GiftApp() {
   // 계산 결과 보기 이벤트 (선택을 바꿀 때마다 보내지 않도록 잠깐 기다린다)
   useEffect(() => {
     const t = setTimeout(() => {
-      track('gift_calc', { relation: s.rel, attend: s.go ? 1 : 0, party: s.n, venue: s.venue, region: s.region, amount: result.amount })
+      track('gift_calc', { relation: s.rel, attend: s.go ? 1 : 0, party: s.n, venue: s.venue, region: s.region, married: s.married, bestie_score: result.bestie ? result.bestie.score : undefined, amount: result.amount })
     }, 1500)
     return () => clearTimeout(t)
   }, [s, result.amount])
@@ -267,6 +267,25 @@ export default function GiftApp() {
           <form className="gift-form" onSubmit={(e) => e.preventDefault()} aria-label="축의금 조건">
             <h2 className="panel__title">조건 고르기</h2>
             <Choices legend="어떤 사이인가요?" name="rel" options={RELATIONS} value={s.rel} onChange={set('rel')} />
+            {s.rel === 'bestie' && (
+              <div className="gift-sub" role="group" aria-label="절친 세부 질문">
+                <p className="gift-sub__title">
+                  얼마나 찐친인가요? <span>찐친 지수 {result.bestie ? `${result.bestie.score}/4 · ${result.bestie.title}` : ''}</span>
+                </p>
+                <Choices legend="친구로 지낸 지" name="yrs" options={BESTIE_YEARS} value={s.yrs} onChange={set('yrs')} />
+                <Choices legend="부모님이 이 친구 이름을 아나요?" name="pa" options={YES_NO} value={s.pa} onChange={set('pa')} />
+                <Choices legend="우리 집에서 자고 간 적 있나요?" name="sl" options={YES_NO} value={s.sl} onChange={set('sl')} />
+                <p className="gift-q__hint">찐친 지수는 돈미터가 재미로 만든 기준이에요. 높을수록 절친 기본 금액(20만 원)에서 30만·50만 원으로 올라가요.</p>
+              </div>
+            )}
+            <Choices
+              legend="나는"
+              name="married"
+              options={MARRIED}
+              value={s.married}
+              onChange={set('married')}
+              hint={s.married === '1' ? '친구 결혼식이면 한 단계 올려요. 배우자와 같이 간다면 아래 인원에서 2명을 골라 주세요.' : undefined}
+            />
             <Choices
               legend="결혼식에 가나요?"
               name="go"
