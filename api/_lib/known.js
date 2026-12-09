@@ -1,6 +1,7 @@
 // 이름 검색을 아끼기 위한 "이름 → @핸들" 사전
 //
-// YouTube 이름 검색(search.list)은 한 번에 100단위라 하루 한도(10,000)로 100번 남짓밖에 못 한다.
+// YouTube 이름 검색(search.list)은 한 번에 100단위다. 2026년 12월 9일 search.list 한도를 하루 10,100단위(101번)로
+// 6개월 동안 늘려 받았지만(2027년 6월 초 만료, 재신청 필요), 여전히 비싸니 아낀다.
 // 핸들 조회(channels.list)는 1단위다. 그래서 잘 알려진 채널 이름이 들어오면 핸들로 바로 찾는다.
 // 사전: 많이 찾는 유튜버 목록(src/lib/popular.js) + 요즘 뜨는 채널(/api/trending/) + 아래 별칭.
 
@@ -64,9 +65,5 @@ export function knownHandle(q, trending = []) {
   return null
 }
 
-// 이름 검색에 넘기기 전에 뒤에 붙은 "수익", "유튜브" 같은 말을 뗀다 (검색 정확도와 캐시 적중률이 올라간다)
-const TAIL_WORDS = /(\s+(유튜브|유튜버|채널|수익|월수입|수입|연봉|월급|한달|한 달|얼마|버는 ?돈))+\s*$/
-export function cleanQuery(q) {
-  const t = String(q || '').replace(TAIL_WORDS, '').trim()
-  return t.length >= 1 ? t : String(q || '').trim()
-}
+// 이름 검색에 넘기기 전에 뒤에 붙은 "수익", "유튜브" 같은 말을 뗀다 (브라우저와 같은 규칙: src/lib/query.js)
+export { cleanQuery } from '../../src/lib/query.js'

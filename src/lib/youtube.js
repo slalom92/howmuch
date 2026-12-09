@@ -8,6 +8,7 @@
 // VITE_DEMO_MODE=true 이면 서버 없이 가상 채널 데이터로 동작한다.
 
 import { demoSearch, demoChannel } from './demo.js'
+import { cleanQuery } from './query.js'
 
 export const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true'
 
@@ -50,8 +51,8 @@ export function parseInput(raw) {
   }
   if (/^UC[\w-]{22}$/.test(s)) return { kind: 'id', value: s }
   if (s.startsWith('@') && !/\s/.test(s)) return { kind: 'handle', value: s.toLowerCase() }
-  // 대소문자만 다른 검색어가 같은 캐시를 쓰도록 소문자로 통일
-  return { kind: 'query', value: s.toLowerCase() }
+  // "침착맨 수익", "침착맨 유튜브"처럼 뒤에 붙은 말과 대소문자만 다른 검색어가 같은 캐시를 쓰도록 맞춘다
+  return { kind: 'query', value: cleanQuery(s) }
 }
 
 // ---------- 서버 함수 호출 ----------

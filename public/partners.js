@@ -5,8 +5,9 @@
  * - BANNER_ID: 파트너스 대시보드 > 링크 생성 > 다이나믹 배너 에서 만든 배너의 id (숫자)
  * - RIGHT_RAIL_ID: PC 오른쪽 세로 배너에만 따로 쓰는 배너 id (비우면 BANNER_ID)
  *   비워 두면 쿠팡 배너와 대가성 문구가 어디에도 나오지 않는다 (지금까지와 같음).
- * - RAILS_ONLY: true 면 넓은 PC 화면 좌우 세로 배너만 남기고 본문 안 가로 배너는 넣지 않는다.
- *   애드센스 심사 기간에 본문을 광고로 덜 덮으려고 켜 둔다. 승인 뒤 false 로 바꾸면 예전처럼 본문 배너도 나온다.
+ * - RAILS_ONLY: true 면 좌우 세로 배너가 보이는 넓은 PC 화면에서는 세로 배너만 남기고 본문 안 가로 배너는 넣지 않는다.
+ *   모바일·태블릿처럼 세로 배너가 없는 화면에서는 본문 배너(계산기 결과 아래·본문 중간, 글 중간·끝)를 그대로 넣는다.
+ *   애드센스 심사 기간에 PC 본문을 광고로 덜 덮으려고 켜 둔다. false 로 바꾸면 PC 본문에도 배너가 나온다.
  *
  * 하는 일
  * 1) window.__partners 에 설정을 담아 둔다. 계산기 페이지(React)의 광고 자리(AdSlot)는 이 값이 있으면
@@ -128,10 +129,10 @@
       if (kind === 'rails') {
         rails(el)
       } else if (kind === 'note') {
-        if (RAILS_ONLY && !window.matchMedia(WIDE_QUERY).matches) continue
         el.className = 'partners-note'
         el.textContent = NOTE
-      } else if (RAILS_ONLY) {
+      } else if (RAILS_ONLY && window.matchMedia(WIDE_QUERY).matches) {
+        // 넓은 PC 화면은 좌우 세로 배너만
         continue
       } else {
         var holder = el.parentNode
@@ -161,8 +162,6 @@
       rails(host)
     }
     if (doc.querySelector('.partners-note')) return
-    // 좌우 배너만 쓰는 동안은 배너가 보이는 넓은 화면에서만 대가성 문구를 둔다
-    if (RAILS_ONLY && !window.matchMedia(WIDE_QUERY).matches) return
 
     var note = document.createElement('p')
     note.className = 'partners-note'
@@ -171,7 +170,8 @@
     if (anchor) anchor.insertAdjacentElement('afterend', note)
     else doc.insertBefore(note, doc.firstChild)
 
-    if (RAILS_ONLY) return
+    // 넓은 PC 화면은 좌우 세로 배너만, 그 밖의 화면은 본문 중간·끝 배너
+    if (RAILS_ONLY && window.matchMedia(WIDE_QUERY).matches) return
     var h2s = doc.querySelectorAll(':scope > h2')
     if (h2s.length >= 3) h2s[1].insertAdjacentElement('beforebegin', banner(doc, true))
     doc.appendChild(banner(doc, true))

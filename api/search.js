@@ -1,8 +1,13 @@
 // GET /api/search?kind=query|handle|id|username&q=검색어
 // 후보 채널 목록을 돌려준다. 같은 검색어는 Vercel CDN에 7일 캐시된다 (채널 ID는 거의 바뀌지 않고, 숫자는 /api/channel 에서 따로 새로 받는다).
+//
+// 이름 검색(search.list, 100단위)을 아끼는 순서
+//   1) 브라우저 캐시(하루) → 2) CDN 캐시(7일, 검색어는 src/lib/query.js 로 다듬어 같은 모양으로)
+//   3) 잘 알려진 이름은 @핸들 조회(1단위) → 4) 저장소에 기억한 검색 결과 채널 ID(30일, 1단위로 새로 받음)
+//   5) 그래도 없을 때만 search.list. search.list 한도는 하루 10,100단위(101번), 2026.12.9부터 6개월
 import { call, channelsBy, query, send, sendError } from './_lib/youtube.js'
 import { knownHandle, cleanQuery } from './_lib/known.js'
-import { remember } from './_lib/store.js'
+import { remember, recallQuery, rememberQuery } from './_lib/store.js'
 
 // 같은 사이트의 다른 주소를 부른다 (CDN 캐시를 같이 쓰므로 대부분 YouTube 호출 없이 끝난다)
 async function getSelf(req, path, ms = 1500) {
@@ -52,16 +57,22 @@ export default async function handler(req, res) {
     else if ((items = await byKnownName(req, q))) {
       // 사전에 있는 이름: 핸들 조회로 끝
     } else {
-      // 사전에 없는 이름만 search.list(하루 약 100회 제한)를 쓴다
-      const s = await call('search', {
-        part: 'snippet',
-        type: 'channel',
-        q: cleanQuery(q),
-        maxResults: 6,
-        regionCode: 'KR',
-        relevanceLanguage: 'ko',
-      })
-      const ids = (s.items || []).map((i) => i.snippet?.channelId || i.id?.channelId).filter(Boolean)
+      const cq = cleanQuery(q)
+      // 예전에 같은 검색어로 찾은 채널 ID가 있으면 1단위 조회로 끝낸다
+      let ids = await recallQuery(cq)
+      if (!ids) {
+        // 사전에도 기억에도 없는 이름만 search.list(100단위, 하루 101번)를 쓴다
+        const s = await call('search', {
+          part: 'snippet',
+          type: 'channel',
+          q: cq,
+          maxResults: 6,
+          regionCode: 'KR',
+          relevanceLanguage: 'ko',
+        })
+        ids = (s.items || []).map((i) => i.snippet?.channelId || i.id?.channelId).filter(Boolean)
+        await rememberQuery(cq, ids)
+      }
       items = ids.length ? await channelsBy({ id: ids.join(',') }) : []
       items.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
     }

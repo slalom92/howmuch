@@ -53,6 +53,27 @@ export async function remember(channels) {
   await pipeline(cmds)
 }
 
+// ---------- 이름 검색 결과 (검색어 → 채널 ID) ----------
+// search.list 는 한 번에 100단위라, 같은 검색어의 결과 채널 ID를 30일 동안 기억해 두고 다시 쓴다.
+// CDN 캐시는 지역마다 따로이고 7일이 지나거나 밀려나면 사라지지만, 이 기억은 모든 지역이 함께 쓴다.
+// 채널 ID만 둔다 (이름·구독자 수는 다시 쓸 때 channels.list 1단위로 새로 받는다).
+const QUERY_PREFIX = 'dm:q:'
+const QUERY_TTL = 30 * 86400
+
+export async function recallQuery(q) {
+  if (!storeEnabled() || !q) return null
+  const r = await pipeline([['GET', QUERY_PREFIX + q]])
+  const v = r?.[0]?.result
+  if (!v) return null
+  const ids = String(v).split(',').filter((id) => /^UC[\w-]{22}$/.test(id))
+  return ids.length ? ids : null
+}
+
+export async function rememberQuery(q, ids) {
+  if (!storeEnabled() || !q || !ids?.length) return
+  await pipeline([['SET', QUERY_PREFIX + q, ids.join(','), 'EX', String(QUERY_TTL)]])
+}
+
 // 최근에 본 채널부터 최대 limit 개. 30일 넘게 안 보인 채널은 이때 지운다.
 export async function recall(limit = 3000) {
   if (!storeEnabled()) return []

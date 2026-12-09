@@ -71,8 +71,8 @@ function AdGate(props) {
   const cp = partners()
   if (cp) {
     if (props.variant === 'anchor' || props.variant === 'top') return null
-    // 심사 기간(partners.js RAILS_ONLY): 좌우 세로 배너만 남기고 본문 안 배너는 넣지 않는다
-    if (cp.railsOnly && props.variant !== 'rail') return null
+    // partners.js RAILS_ONLY: 좌우 세로 배너가 보이는 넓은 PC 화면에서는 본문 안 배너를 넣지 않는다 (모바일은 그대로)
+    if (cp.railsOnly && wide && props.variant !== 'rail') return null
     return <PartnersSlot cp={cp} {...props} />
   }
   return <AdSlotInner {...props} />
@@ -82,9 +82,8 @@ function AdGate(props) {
 // 쿠팡 파트너스일 때는 이 자리(헤더 바로 아래)에 대가성 문구도 함께 둔다.
 export function AdRails({ slot }) {
   const cp = typeof window === 'undefined' ? null : partners()
-  const wide = useMedia(WIDE_QUERY)
-  // 좌우 배너만 쓰는 동안(railsOnly)은 배너가 보이는 넓은 화면에서만 대가성 문구를 둔다
-  const showNote = cp && (!cp.railsOnly || wide)
+  // 넓은 화면은 좌우 배너, 그 밖의 화면은 본문 배너가 있으니 대가성 문구는 늘 둔다
+  const showNote = Boolean(cp)
   return (
     <>
       {showNote && <p className="partners-note">{cp.note}</p>}
