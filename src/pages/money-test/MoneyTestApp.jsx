@@ -56,7 +56,7 @@ function Intro({ onStart, mine }) {
         </button>
         {mine && (
           <a className="gs-link" href={`?t=${mine}`}>
-            지난번 내 결과: {TYPES[mine].emoji} {TYPES[mine].name}
+            지난번 내 결과: <Animal t={TYPES[mine]} /> {TYPES[mine].name}
           </a>
         )}
       </div>
@@ -99,11 +99,19 @@ function Question({ i, answers, onAnswer, onBack }) {
   )
 }
 
+// 유형 동물 그림: 이모지 글꼴은 기기마다 달라서(🦫 비버는 Windows 10·옛 휴대폰에 없어 빈 네모로 보인다)
+// 공유 이미지와 같은 Noto 그림 파일(public/art/animals/<유니코드>.svg)을 쓴다
+const animalSrc = (emoji) => `/art/animals/${[...emoji].map((c) => c.codePointAt(0)).find((c) => c !== 0xfe0f).toString(16)}.svg`
+
+function Animal({ t, className = 'mt-animal' }) {
+  return <img className={className} src={animalSrc(t.emoji)} alt="" aria-hidden="true" width="64" height="64" decoding="async" />
+}
+
 function TypeChip({ code, onPick }) {
   const t = TYPES[code]
   return (
     <button type="button" className="mt-chip" onClick={() => onPick(code)}>
-      <span aria-hidden="true">{t.emoji}</span> {t.name}
+      <Animal t={t} /> {t.name}
     </button>
   )
 }
@@ -116,7 +124,7 @@ function Result({ code, axes, mode, onRetry, onPick }) {
     <section className="kbo-card mt-card mt-result" aria-labelledby="mt-result-title">
       <p className="mt-kicker">{mode === 'mine' ? '나의 돈 성향은' : mode === 'shared' ? '친구가 공유한 결과예요' : '16가지 유형 중'}</p>
       <p className="mt-result__emoji" aria-hidden="true">
-        {t.emoji}
+        <Animal t={t} className="mt-animal mt-animal--big" />
       </p>
       <h2 className="mt-result__name" id="mt-result-title">
         {t.name}
@@ -212,7 +220,7 @@ function AllTypes({ current, onPick }) {
           <li key={c}>
             <button type="button" className={`mt-all__item${c === current ? ' is-on' : ''}`} onClick={() => onPick(c)}>
               <span className="mt-all__emoji" aria-hidden="true">
-                {TYPES[c].emoji}
+                <Animal t={TYPES[c]} className="mt-animal mt-animal--mid" />
               </span>
               <span className="mt-all__name">{TYPES[c].name}</span>
               <span className="mt-all__tags">{axesOfCode(c).map((x) => x.pick.label).join(' · ')}</span>

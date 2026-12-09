@@ -395,3 +395,21 @@ html .mt-card {
     font-size: 15.5px;
   }
 }
+
+/* 유형 동물 그림 (MoneyTestApp.jsx Animal): 글자 크기에 맞춰 줄 안에 놓는다 */
+.mt-animal {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.28em;
+}
+.mt-animal--mid {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+}
+.mt-animal--big {
+  width: 72px;
+  height: 72px;
+  vertical-align: top;
+}
