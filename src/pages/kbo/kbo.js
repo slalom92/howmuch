@@ -51,6 +51,8 @@ export const SOURCES = {
   jeon_ext: { label: '스타뉴스, KIA 전상현 4년 56억 원 비FA 다년계약 공식 발표 (2026.12.7)', url: 'https://www.starnewskorea.com/sports/2026/12/07/2026120714393473460' },
   kim_ext23: { label: '엑스포츠뉴스, KIA 김태군 3년 25억 원 비FA 다년계약 보도 (2023.10.16)', url: 'https://www.xportsnews.com/article/1781931' },
   kim_fa27: { label: '스포츠경향, KIA 김태군 3년 25억 원 FA 잔류 보도 (2026.12.7)', url: 'https://sports.khan.co.kr/article/202612071630003/' },
+  fa27_hong: { label: '뉴스핌, KIA 홍창기 4년 최대 100억 원 FA 계약 발표 보도 (2026.12.10)', url: 'https://www.newspim.com/news/view/20261210000605' },
+  fa27_hong_kh: { label: '스포츠경향, 홍창기 KIA 이적·A등급 보상 조건 보도 (2026.12.10)', url: 'https://sports.khan.co.kr/article/202612101132003/' },
   kbo_player: { label: 'KBO 선수 정보, 2026 연봉', url: 'https://www.koreabaseball.com/Player/Search.aspx' },
   minimum: { label: '스포츠조선, KBO 최저 연봉 규정 보도', url: 'https://v.daum.net/v/1v6ZnzkPzQ' },
 }
@@ -96,7 +98,7 @@ export const PLAYERS = [
   { name: '원태인', team: 'samsung', pos: '투수', pay: 100000, prev: 63000, note: '8년 차 선수 최고 연봉 기록이에요. 시즌 뒤 FA로 2026년 12월 삼성과 4년 최대 195억 원(계약금 100억, 연봉 총액 80억, 인센티브 15억)에 재계약했어요. 연봉은 2027년 30억, 2028·2029년 20억, 2030년 10억 원이고, 류현진의 8년 170억 원을 넘은 KBO 투수 역대 최고액이에요.', stats: { g: 26, w: 7, l: 9, sv: 0, hld: 0, ip: '145 1/3', so: 117, era: '4.52' }, tving: 69446, src: ['samsung', 'fa27_won', 'fa27_won_tf'] },
   { name: '노시환', team: 'hanwha', pos: '내야수', pay: 100000, prev: 33000, note: '한화 연봉 재계약 선수 중 최고 인상액(약 203%)이에요. 2026년 2월 한화와 2027~2037년 11년 최대 307억 원(옵션 포함, 계약금·연봉 나눔은 비공개)의 비FA 다년계약을 맺었어요. 시즌 뒤 메이저리그 포스팅에 나섰지만 12월 2일 마감까지 계약하지 못해 이 계약이 그대로 시작돼요.', stats: { g: 127, ab: 505, h: 143, hr: 29, rbi: 96, avg: '0.283' }, tving: 69737, src: ['hanwha', 'noh_ext', 'noh_post'] },
   { name: '구창모', team: 'nc', pos: '투수', pay: 90000, prev: 10000, note: '2026 연봉 인상률 1위(800%)예요.', stats: { g: 29, w: 12, l: 8, sv: 0, hld: 0, ip: '163', so: 133, era: '4.03' }, tving: 65933, src: ['yang'] },
-  { name: '홍창기', team: 'lg', pos: '외야수', pay: 52000, prev: 65000, stats: { g: 128, ab: 415, h: 99, hr: 0, rbi: 33, avg: '0.239' }, tving: 66108, src: ['lg'] },
+  { name: '홍창기', team: 'lg', pos: '외야수', pay: 52000, prev: 65000, note: '2026년이 FA 직전 시즌이었어요. 시즌 뒤 FA(A등급)로 2026년 12월 KIA와 4년 최대 100억 원(계약금 40억, 연봉 총액 40억, 인센티브 20억)에 계약해, LG에서 10시즌을 뛴 뒤 처음 팀을 옮겨요. 보장 금액은 80억 원이에요.', stats: { g: 128, ab: 415, h: 99, hr: 0, rbi: 33, avg: '0.239' }, tving: 66108, src: ['lg', 'fa27_hong', 'fa27_hong_kh'] },
   { name: '박동원', team: 'lg', pos: '포수', pay: 50000, prev: 120000, note: 'FA 계약 마지막 해라 연봉이 줄었어요.', stats: { g: 128, ab: 346, h: 78, hr: 14, rbi: 56, avg: '0.225' }, tving: 79365, src: ['lg_osen'] },
   { name: '문보경', team: 'lg', pos: '내야수', pay: 48000, prev: 41000, stats: { g: 108, ab: 357, h: 92, hr: 10, rbi: 60, avg: '0.258' }, tving: 69102, src: ['lg'] },
   { name: '안우진', team: 'kiwoom', pos: '투수', pay: 48000, prev: 48000, note: '키움 연봉 재계약 선수 중 최고 연봉이에요.', stats: { g: 23, w: 5, l: 8, sv: 0, hld: 0, ip: '112', so: 132, era: '3.54' }, tving: 68341, src: ['kiwoom'] },
