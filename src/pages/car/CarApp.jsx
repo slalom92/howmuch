@@ -15,7 +15,7 @@ import HeroArt from '../../components/HeroArt.jsx'
 import StingHero from '../../components/StingHero.jsx'
 import { rememberPay, readPay, wonText, workText, pctText } from '../../lib/sting.js'
 import { CAR } from '../../lib/menu.js'
-import { SALARIES, CARS, KINDS, CAR_RATIO, USED_AS_OF, calculate, fromSearch, toSearch, carName, manText } from './car.js'
+import { SALARIES, CARS, AGES, KINDS, KEEP_LABEL, CAR_RATIO, USED_AS_OF, NEW_AS_OF, calculate, fromSearch, toSearch, carName, manText } from './car.js'
 import { carPageStings, carPageHero } from './sting.js'
 import CarGuide from './CarGuide.jsx'
 
@@ -47,26 +47,35 @@ function Choices({ legend, name, options, value, onChange }) {
   )
 }
 
-// 차 고르기: 국산차 / 수입차 탭 + 차 칩
+// 차 고르기: 지금 새 차 / 2023년식 탭, 국산차 / 수입차 탭 + 차 칩
 function CarPicker({ value, onChange }) {
   const current = CARS.find((c) => c.id === value)
+  const [age, setAge] = useState(current?.age || 'new')
   const [kind, setKind] = useState(current?.kind || 'kr')
   useEffect(() => {
-    if (current && current.kind !== kind) setKind(current.kind)
     // 다른 곳(목록 카드)에서 차를 바꾸면 탭도 따라간다
+    if (current && current.age !== age) setAge(current.age)
+    if (current && current.kind !== kind) setKind(current.kind)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value])
-  const list = CARS.filter((c) => c.kind === kind)
+  const list = CARS.filter((c) => c.age === age && c.kind === kind)
+  const tabs = (items, on, set, label) => (
+    <div className="cr-tabs" role="tablist" aria-label={label}>
+      {items.map((k) => (
+        <button key={k.id} type="button" role="tab" aria-selected={on === k.id} className={`cr-tab${on === k.id ? ' is-on' : ''}`} onClick={() => set(k.id)}>
+          {k.label}
+        </button>
+      ))}
+    </div>
+  )
   return (
     <fieldset className="apt-q cr-pick">
-      <legend className="apt-q__legend">차 (2023년식)</legend>
-      <div className="cr-tabs" role="tablist" aria-label="국산차, 수입차">
-        {KINDS.map((k) => (
-          <button key={k.id} type="button" role="tab" aria-selected={kind === k.id} className={`cr-tab${kind === k.id ? ' is-on' : ''}`} onClick={() => setKind(k.id)}>
-            {k.label}
-          </button>
-        ))}
+      <legend className="apt-q__legend">차</legend>
+      <div className="cr-tabrow">
+        {tabs(AGES, age, setAge, '지금 새 차, 2023년식')}
+        {tabs(KINDS, kind, setKind, '국산차, 수입차')}
       </div>
+      <p className="cr-pick__hint">{age === 'new' ? `${NEW_AS_OF.replace('-', '년 ')}월 새 차 가격, 중간 트림 기준` : '2023년 새 차 가격과 지금 3년 된 중고 시세'}</p>
       <div className="apt-q__opts">
         {list.map((c) => {
           const on = c.id === value
@@ -80,6 +89,7 @@ function CarPicker({ value, onChange }) {
       </div>
       {current && (
         <p className="cr-pick__trim">
+          {current.age === 'new' ? '새 차 ' : '2023년식 '}
           {carName(current)} {current.gen && `(${current.gen})`} {current.trim}
         </p>
       )}
@@ -90,11 +100,12 @@ function CarPicker({ value, onChange }) {
 // 내 연봉에 맞아? 차값과 연봉 절반 한도를 한 막대에
 function Verdict({ r }) {
   const max = Math.max(r.judge, r.budget) * 1.08
-  const by = r.judgeBy === 'new' ? '2023년 신차 가격' : '지금 중고 시세 (신차 가격 자료 없음)'
+  const by = { now: `${NEW_AS_OF.replace('-', '년 ')}월 새 차 가격(${r.car.trim})`, new: '2023년 신차 가격', used: '지금 중고 시세 (신차 가격 자료 없음)' }[r.judgeBy]
   return (
     <section className={`kbo-card cr-verdict${r.ok ? ' is-ok' : ' is-over'}`} aria-labelledby="cr-verdict-title">
       <p className="cr-verdict__kicker" id="cr-verdict-title">
-        연봉 {r.salary.label} 원에 {r.car.model}, 맞아?
+        연봉 {r.salary.label} 원에 {r.estimated ? '새 ' : ''}
+        {r.car.model}, 맞아?
       </p>
       <p className="cr-verdict__main">{r.ok ? '연봉 절반 안이에요' : '연봉 절반을 넘어요'}</p>
       <p className="cr-verdict__sub">
@@ -143,6 +154,7 @@ function Loss({ r }) {
       </section>
     )
   }
+  if (r.estimated) return <LossAhead r={r} />
   return (
     <section className="kbo-card cr-loss" aria-labelledby="cr-loss-title">
       <h2 className="kbo-card__title" id="cr-loss-title">
@@ -191,13 +203,64 @@ function Loss({ r }) {
   )
 }
 
+// 지금 새 차를 사면 3년 뒤 사라질 돈 (2023년식이 지킨 평균 비율로 어림)
+function LossAhead({ r }) {
+  const k = r.keepInfo
+  return (
+    <section className="kbo-card cr-loss" aria-labelledby="cr-loss-title">
+      <h2 className="kbo-card__title" id="cr-loss-title">
+        3년 타면 사라질 돈 (추정)
+      </h2>
+      <p className="cr-loss__main">
+        <strong>
+          약 <CountUp value={r.lost} format={wonText} />
+        </strong>
+      </p>
+      <div className="cr-bars" aria-hidden="true">
+        <div className="cr-bars__row">
+          <span>지금 새 차</span>
+          <span className="cr-bars__track">
+            <span className="cr-bars__fill is-new" style={{ width: '100%' }} />
+          </span>
+          <b>{manText(r.car.price)}</b>
+        </div>
+        <div className="cr-bars__row">
+          <span>3년 뒤 (추정)</span>
+          <span className="cr-bars__track">
+            <span className="cr-bars__fill is-guess" style={{ width: `${r.keep * 100}%` }} />
+          </span>
+          <b>{manText(Math.round(r.used / 10000 / 10) * 10)}</b>
+        </div>
+      </div>
+      <dl className="cr-verdict__grid">
+        <div>
+          <dt>남을 가치</dt>
+          <dd>{pctText(r.keep)}</dd>
+        </div>
+        <div>
+          <dt>내 월급으로</dt>
+          <dd>{r.lostMonths.toFixed(1).replace(/\.0$/, '')}달 치</dd>
+        </div>
+        <div>
+          <dt>출근해야</dt>
+          <dd>{Math.round(r.lostHours / 8).toLocaleString('ko-KR')}일</dd>
+        </div>
+      </dl>
+      <p className="cr-note">
+        2023년식 {KEEP_LABEL[k.group]} {k.n}대가 3년 동안 평균 {pctText(k.keep)}의 값을 지켰다는 엔카 {USED_AS_OF.replace('-', '년 ')}월 시세로 어림했어요. 실제 감가는 차와 시장에 따라 달라요.
+        {r.car.note && ` 새 차 가격: ${r.car.note}.`}
+      </p>
+    </section>
+  )
+}
+
 // 연봉 절반으로 탈 수 있는 차
 function Fits({ r, onPick }) {
   const card = (c, mode) => (
     <li key={c.id}>
       <button type="button" className={`cr-fit${c.id === r.car.id ? ' is-on' : ''}`} onClick={() => onPick(c.id)} aria-pressed={c.id === r.car.id}>
         <span className="cr-fit__name">{c.model}</span>
-        <span className="cr-fit__price">{manText(mode === 'new' ? c.newPrice : c.used)}</span>
+        <span className="cr-fit__price">{manText(mode === 'new' ? c.price : c.used)}</span>
       </button>
     </li>
   )
@@ -207,15 +270,15 @@ function Fits({ r, onPick }) {
         연봉 {r.salary.label} 원이면 탈 수 있는 차
       </h2>
       <p className="cr-note">연봉 절반, {wonText(r.budget)} 안에 들어오는 차예요. 누르면 위에서 바로 비교해요.</p>
-      <h3 className="cr-fits__head">새 차로 ({r.fitsNew.length}대)</h3>
+      <h3 className="cr-fits__head">지금 새 차로 ({r.fitsNew.length}대)</h3>
       {r.fitsNew.length ? <ul className="cr-fits__list">{r.fitsNew.map((c) => card(c, 'new'))}</ul> : <p className="cr-note">새 차로는 아직 한 대도 없어요.</p>}
       {r.fitsUsed.length > 0 && (
         <>
-          <h3 className="cr-fits__head">3년 된 중고로 ({r.fitsUsed.length}대)</h3>
+          <h3 className="cr-fits__head">2023년식 중고로 ({r.fitsUsed.length}대)</h3>
           <ul className="cr-fits__list">{r.fitsUsed.map((c) => card(c, 'used'))}</ul>
         </>
       )}
-      {r.over > 0 && <p className="cr-note">나머지 {r.over}대는 중고로도 연봉 절반을 넘어요.</p>}
+      {r.over > 0 && <p className="cr-note">나머지 {r.over}대는 연봉 절반을 넘어요.</p>}
     </section>
   )
 }
@@ -256,7 +319,7 @@ export default function CarApp({ initialSearch = '' }) {
     const verdict = r.ok ? `연봉의 ${pctText(r.ratio)}` : `연봉 ${wonText(r.needPay)}은 돼야`
     return {
       url: url.toString(),
-      text: `연봉 ${r.salary.label} 원에 ${r.car.model}? ${verdict}${r.lost ? ` · 3년 타면 ${wonText(r.lost)} 증발` : ''} | 돈미터`,
+      text: `연봉 ${r.salary.label} 원에 ${r.estimated ? '새 ' : ''}${r.car.model}? ${verdict}${r.lost ? ` · 3년 타면 ${wonText(r.lost)} 증발${r.estimated ? ' 예상' : ''}` : ''} | 돈미터`,
     }
   }, [r])
 
@@ -298,7 +361,7 @@ export default function CarApp({ initialSearch = '' }) {
           <div className="hero__text">
             <p className="hero__kicker">내 연봉에 맞는 차 찾기</p>
             <h1 className="hero__title">자차 계산기</h1>
-            <p className="hero__lede">연봉과 차를 고르면 내 연봉에 맞는 차인지, 3년 타면 얼마가 사라지는지, 지금 연봉으로 탈 수 있는 차는 뭔지 보여 드려요.</p>
+            <p className="hero__lede">연봉과 차를 고르면 내 연봉에 맞는 차인지, 3년 타면 얼마가 사라지는지, 지금 연봉으로 탈 수 있는 차는 뭔지 보여 드려요. 지금 새 차 {CARS.filter((c) => c.age === 'new').length}대, 2023년식 {CARS.filter((c) => c.age === 'used3').length}대 가운데 고를 수 있어요.</p>
           </div>
           <HeroArt kind="car" />
         </section>

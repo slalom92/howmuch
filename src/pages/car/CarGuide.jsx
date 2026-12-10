@@ -1,9 +1,20 @@
 // 자차 계산기 아래 안내 (계산 방법, 자주 묻는 질문, 출처)
-import { FAQ, SOURCES, CARS, CAR_RATIO, USED_AS_OF } from './car.js'
+import { FAQ, SOURCES, CARS, CAR_RATIO, USED_AS_OF, KEEP, KEEP_LABEL } from './car.js'
+import { pctText } from '../../lib/sting.js'
 
 // ad: 첫 카드(이렇게 계산했어요) 다음에 넣을 광고. 모바일 본문 중간 광고 자리
 export default function CarGuide({ ad = null }) {
-  const used = [...new Set(['encar', ...CARS.map((c) => c.newSrc).filter(Boolean), 'ratio', 'netpay', 'nettax'])]
+  const used = [
+    ...new Set([
+      ...CARS.filter((c) => c.age === 'new').map((c) => `new-${c.src}`),
+      'encar',
+      ...CARS.map((c) => c.newSrc).filter(Boolean),
+      'ratio',
+      'netpay',
+      'nettax',
+    ]),
+  ]
+  const keep = ['kr', 'im', 'ev'].filter((g) => KEEP[g]).map((g) => `${KEEP_LABEL[g]} ${pctText(KEEP[g].keep)}(${KEEP[g].n}대)`).join(', ')
   return (
     <article className="kbo-guide">
       <section className="kbo-card">
@@ -13,10 +24,13 @@ export default function CarGuide({ ad = null }) {
             <strong>내 연봉에 맞아?</strong> 차값이 세전 연봉의 {Math.round(CAR_RATIO * 100)}% 이내면 맞는 차로 봤어요. 재무 가이드에서 흔히 권하는 기준이에요.
           </li>
           <li>
-            <strong>차값</strong> 2023년식과 같은 트림의 2023년 당시 신차 가격(옵션 제외)이에요. 신차 가격을 찾지 못한 차는 지금 중고 시세로 판정해요.
+            <strong>지금 새 차 값</strong> 2026·2027년형 가격표와 출시 보도의 판매 가격이에요. 가장 싼 엔진에서 주력 트림 가운데 중간 것을 골랐고(스페셜 트림 제외), 옵션은 뺐어요. 제네시스는 기본 가격, 전기차는 보조금 받기 전 가격이에요.
           </li>
           <li>
-            <strong>3년 타면 사라진 돈</strong> 2023년 신차 가격 − 엔카 {USED_AS_OF.replace('-', '년 ')}월 중고 시세(2023년식, 6만km, 무사고).
+            <strong>2023년식 차값</strong> 같은 트림의 2023년 당시 신차 가격(옵션 제외)이에요. 신차 가격을 찾지 못한 차는 지금 중고 시세로 판정해요.
+          </li>
+          <li>
+            <strong>3년 타면 사라진 돈</strong> 2023년식은 2023년 신차 가격 − 엔카 {USED_AS_OF.replace('-', '년 ')}월 중고 시세(2023년식, 6만km, 무사고). 지금 새 차는 2023년식이 3년 동안 지킨 평균 비율({keep})을 새 차 가격에 곱해 3년 뒤 값을 어림한 추정치예요.
           </li>
           <li>
             <strong>몇 시간, 몇 달 일해야</strong> 실수령 연봉 ÷ 12 ÷ 209시간을 시급으로 썼어요. 하루는 8시간이에요.
@@ -70,7 +84,7 @@ export default function CarGuide({ ad = null }) {
             </li>
           ))}
         </ul>
-        <p>2026년 11월 12일에 정리했어요. 엔카 시세는 매달 바뀌어요.</p>
+        <p>2023년식은 2026년 11월 12일, 지금 새 차 가격은 2026년 12월 10일에 정리했어요. 엔카 시세와 새 차 가격은 수시로 바뀌어요.</p>
       </section>
     </article>
   )

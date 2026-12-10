@@ -130,8 +130,13 @@ const BOARDS = [
     decorate: (list) =>
       list.map((x) => {
         const c = CAR_BY_ID.get(x.key)
-        const price = c.newPrice ? `2023년 신차 ${c.newPrice.toLocaleString('ko-KR')}만 원` : `중고 시세 ${c.used.toLocaleString('ko-KR')}만 원`
-        return { ...x, name: carName(c), sub: `${c.trim} · ${price}`, href: `/car/?car=${encodeURIComponent(c.id)}` }
+        const price =
+          c.age === 'new'
+            ? `새 차 ${c.price.toLocaleString('ko-KR')}만 원`
+            : c.newPrice
+              ? `2023년 신차 ${c.newPrice.toLocaleString('ko-KR')}만 원`
+              : `중고 시세 ${c.used.toLocaleString('ko-KR')}만 원`
+        return { ...x, name: `${c.age === 'new' ? '새 ' : ''}${carName(c)}`, sub: `${c.trim} · ${price}`, href: `/car/?car=${encodeURIComponent(c.id)}` }
       }),
   },
   {

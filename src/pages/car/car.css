@@ -6,7 +6,25 @@
   margin-top: 22px;
 }
 
-/* 차 고르기: 국산차 / 수입차 탭 */
+/* 차 고르기: 지금 새 차 / 2023년식, 국산차 / 수입차 탭 */
+.cr-tabrow {
+  clear: both; /* 위 legend 가 float 이라 그 아래로 내린다 */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+
+.cr-tabrow .cr-tabs {
+  margin: 0;
+}
+
+.cr-pick__hint {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .cr-tabs {
   display: inline-flex;
   gap: 4px;
@@ -209,6 +227,11 @@
 
 .cr-bars__fill.is-new {
   background: var(--bar);
+}
+
+/* 3년 뒤 값은 추정치라 빗금으로 */
+.cr-bars__fill.is-guess {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 6px, var(--muted) 6px 9px);
 }
 
 /* 연봉 절반으로 탈 수 있는 차 */
