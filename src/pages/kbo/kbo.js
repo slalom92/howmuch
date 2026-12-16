@@ -55,6 +55,8 @@ export const SOURCES = {
   fa27_hong_kh: { label: '스포츠경향, 홍창기 KIA 이적·A등급 보상 조건 보도 (2026.12.10)', url: 'https://sports.khan.co.kr/article/202612101132003/' },
   park_sw_pay: { label: '스포츠월드, 박상원 FA A등급·2026 연봉 보도 (2026.12.8)', url: 'https://www.sportsworldi.com/newsView/20261208516215' },
   fa27_park: { label: '스포츠경향, 한화 박상원 2+2년 최대 27억 원 FA 계약 발표 보도 (2026.12.11)', url: 'https://sports.khan.co.kr/article/202612111714003/' },
+  ham_23: { label: 'LG트윈스, 함덕주 4년 38억 원 FA 계약 발표 (2023.12.26)', url: 'https://www.lg.co.kr/media/release/27150' },
+  fa27_ham: { label: '톱스타뉴스, 키움 함덕주 2년 최대 12억 원 FA 계약 발표 보도 (2026.12.14)', url: 'https://www.topstarnews.net/news/articleView.html?idxno=16300442' },
   kbo_player: { label: 'KBO 선수 정보, 2026 연봉', url: 'https://www.koreabaseball.com/Player/Search.aspx' },
   minimum: { label: '스포츠조선, KBO 최저 연봉 규정 보도', url: 'https://v.daum.net/v/1v6ZnzkPzQ' },
 }
@@ -148,7 +150,7 @@ export const PLAYERS = [
   { name: '문승원', team: 'ssg', pos: '투수', pay: 80000, note: '2026년 62경기에 나와 개인 한 시즌 최다인 17홀드를 올렸어요. 시즌 뒤 2026년 11월 SSG와 2+1년 최대 15억 원(계약금 5억, 연봉 총액 7억 5천만, 옵션 2억 5천만)에 FA 재계약했어요.', stats: { g: 62, w: 2, l: 2, sv: 2, hld: 17, ip: '62 2/3', so: 36, era: '3.45' }, tving: 62869, src: ['kbo_player', 'fa27_moon', 'fa27_week1'] },
   { name: '박민우', team: 'nc', pos: '내야수', pay: 80000, stats: { g: 138, ab: 484, h: 155, hr: 7, rbi: 72, avg: '0.320' }, tving: 62907, src: ['kbo_player'] },
   { name: '양현종', team: 'kia', pos: '투수', pay: 80000, stats: { g: 26, w: 12, l: 6, sv: 0, hld: 0, ip: '124 2/3', so: 85, era: '4.19' }, tving: 77637, src: ['kbo_player'] },
-  { name: '함덕주', team: 'lg', pos: '투수', pay: 80000, stats: { g: 37, w: 2, l: 1, sv: 1, hld: 6, ip: '32', so: 20, era: '6.19' }, tving: 63248, src: ['kbo_player'] },
+  { name: '함덕주', team: 'lg', pos: '투수', pay: 80000, note: '2023년 12월 LG와 4년 최대 38억 원(계약금 6억, 연봉 14억, 인센티브 18억)에 FA 계약을 맺었고, 2026시즌 뒤 옵트아웃 권리를 써서 다시 FA가 됐어요. 2026년 12월 키움과 2년 최대 12억 원(옵션 포함)에 계약했어요. 키움이 외부 FA를 데려온 건 4년 만이에요.', stats: { g: 37, w: 2, l: 1, sv: 1, hld: 6, ip: '32', so: 20, era: '6.19' }, tving: 63248, src: ['kbo_player', 'ham_23', 'fa27_ham'] },
   { name: '류지혁', team: 'samsung', pos: '내야수', pay: 70000, stats: { g: 139, ab: 457, h: 128, hr: 5, rbi: 60, avg: '0.280' }, tving: 62234, src: ['kbo_player'] },
   { name: '전준우', team: 'lotte', pos: '외야수', pay: 70000, stats: { g: 74, ab: 240, h: 53, hr: 3, rbi: 16, avg: '0.221' }, tving: 78513, src: ['kbo_player'] },
   { name: '허경민', team: 'kt', pos: '내야수', pay: 70000, stats: { g: 109, ab: 352, h: 116, hr: 4, rbi: 44, avg: '0.330' }, tving: 79240, src: ['kbo_player'] },
