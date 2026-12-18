@@ -30,7 +30,7 @@ export const NEW_SRC = {
   santafe: { label: '카눈, 2026 싼타페 2.5 터보 가격표 (실효세율 조정)', url: 'https://www.carnoon.co.kr/newcar/vehicle/11575-117230' },
   palisade: { label: '현대자동차, 2027 팰리세이드 가격표', url: 'https://www.hyundai.com/contents/repn-car/catalog/palisade-2027-price.pdf' },
   porter: { label: '현대자동차그룹 뉴스룸, 2026 포터 II 출시', url: 'https://www.hyundaimotorgroup.com/ko/news/CONT0000000000196277' },
-  g80: { label: '현대자동차그룹 뉴스룸, 2026 G80 출시 (2026년 1월)', url: 'https://www.hyundaimotorgroup.com/ko/news/CONT0000000000198453' },
+  g80: { label: '노컷뉴스, 제네시스 G80 하이브리드·2028 G80 출시 가격 (2026년 12월 17일)', url: 'https://www.nocutnews.co.kr/news/6623538' },
   gv70: { label: '현대자동차그룹 뉴스룸, 2027 GV70 출시 (2026년 7월)', url: 'https://www.hyundaimotorgroup.com/ko/news/genesis-2027-gv70-graphite-package' },
   gv80: { label: '경향신문, GV80 하이브리드·2027 GV80 출시 (2026년 10월)', url: 'https://khan.co.kr/article/202610061048001' },
   tesla: { label: 'SBS Biz, 테슬라 모델 3·Y 가격 인상 (2026년 7월)', url: 'https://biz.sbs.co.kr/amp/article/20000319985' },
@@ -66,7 +66,7 @@ export const NEW_CARS = [
   { id: 'n-grandeur', kind: 'kr', maker: '현대', model: '그랜저', trim: '2.5 가솔린 익스클루시브', fuel: '가솔린', price: 4694, src: 'grandeur' },
   { id: 'n-palisade', kind: 'kr', maker: '현대', model: '팰리세이드', trim: '2.5 터보 9인승 H-Pick', fuel: '가솔린', price: 5040, src: 'palisade' },
   { id: 'n-gv70', kind: 'kr', maker: '제네시스', model: 'GV70', trim: '2.5 터보 2WD 기본', fuel: '가솔린', price: 5473, src: 'gv70', note: '옵션 없는 기본 가격' },
-  { id: 'n-g80', kind: 'kr', maker: '제네시스', model: 'G80', trim: '2.5 터보 2WD 기본', fuel: '가솔린', price: 5978, src: 'g80', approx: true, note: `옵션 없는 기본 가격, 2026년 1월 발표. ${TAX}` },
+  { id: 'n-g80', kind: 'kr', maker: '제네시스', model: 'G80', trim: '2.5 터보 2WD 기본', fuel: '가솔린', price: 6185, src: 'g80', note: '옵션 없는 기본 가격, 2028년형(2026년 12월 17일 발표, 개별소비세 5% 기준)' },
   { id: 'n-gv80', kind: 'kr', maker: '제네시스', model: 'GV80', trim: '2.5 터보 2WD 기본', fuel: '가솔린', price: 6985, src: 'gv80', note: '옵션 없는 기본 가격' },
   // ---------- 수입 ----------
   { id: 'n-atto3', kind: 'im', maker: 'BYD', model: '아토 3', trim: '기본', fuel: '전기', price: 3150, src: 'atto3', approx: true, note: `${EV}. 2025년 1월 출시가로, 2026년식은 조금 올랐다는 보도가 있어요` },

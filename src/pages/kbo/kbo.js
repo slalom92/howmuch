@@ -57,6 +57,7 @@ export const SOURCES = {
   fa27_park: { label: '스포츠경향, 한화 박상원 2+2년 최대 27억 원 FA 계약 발표 보도 (2026.12.11)', url: 'https://sports.khan.co.kr/article/202612111714003/' },
   ham_23: { label: 'LG트윈스, 함덕주 4년 38억 원 FA 계약 발표 (2023.12.26)', url: 'https://www.lg.co.kr/media/release/27150' },
   fa27_ham: { label: '톱스타뉴스, 키움 함덕주 2년 최대 12억 원 FA 계약 발표 보도 (2026.12.14)', url: 'https://www.topstarnews.net/news/articleView.html?idxno=16300442' },
+  kim_dy27: { label: '스포츠경향, KIA 김도영 2027년 연봉 8억 원 재계약 발표 보도 (2026.12.13)', url: 'https://sports.khan.co.kr/article/202612131408003/' },
   kbo_player: { label: 'KBO 선수 정보, 2026 연봉', url: 'https://www.koreabaseball.com/Player/Search.aspx' },
   minimum: { label: '스포츠조선, KBO 최저 연봉 규정 보도', url: 'https://v.daum.net/v/1v6ZnzkPzQ' },
 }
@@ -115,7 +116,7 @@ export const PLAYERS = [
   { name: '전상현', team: 'kia', pos: '투수', pay: 31000, prev: 30000, note: '2026년 12월 KIA와 4년 최대 56억 원(연봉 52억, 인센티브 4억)의 비FA 다년계약을 맺었어요. 계약금 없이 연봉 위주로 짜였고, KIA 비FA 다년계약 가운데 가장 큰 금액이에요.', stats: null, statsNote: '전상현 선수는 TVING 선수 기록을 확인하지 못해 2026 기록을 넣지 못했어요.', src: ['kia', 'jeon_ext'] },
   { name: '곽빈', team: 'doosan', pos: '투수', pay: 30500, prev: 38000, stats: { g: 27, w: 11, l: 7, sv: 0, hld: 0, ip: '161', so: 197, era: '2.24' }, tving: 68220, src: ['doosan_kwak'] },
   { name: '박상원', team: 'hanwha', pos: '투수', pay: 26300, note: '2026년이 FA 직전 시즌이었어요. 시즌 뒤 FA(A등급)로 2026년 12월 한화와 2+2년 최대 4년 27억 원(계약금 4억, 연봉 총액 13억, 옵션 10억)에 재계약했어요. 2017년 입단 뒤 한화에서만 뛰고 있어요.', stats: null, statsNote: '박상원 선수는 TVING 선수 기록을 확인하지 못해 2026 기록을 넣지 못했어요.', src: ['park_sw_pay', 'fa27_park'] },
-  { name: '김도영', team: 'kia', pos: '내야수', pay: 25000, prev: 50000, note: '2025년 연봉에서 절반(50%)이 깎였어요.', stats: { g: 135, ab: 496, h: 153, hr: 45, rbi: 118, avg: '0.308' }, tving: 52605, src: ['kia'] },
+  { name: '김도영', team: 'kia', pos: '내야수', pay: 25000, prev: 50000, note: '2025년 연봉에서 절반(50%)이 깎였어요. 시즌 뒤 2026년 12월 KIA와 2027년 연봉 8억 원에 재계약했어요. 올해보다 5억 5,000만 원(220%) 오른 금액으로, 6년 차 선수로는 이정후의 7억 5,000만 원을 넘은 역대 최고 연봉이에요.', stats: { g: 135, ab: 496, h: 153, hr: 45, rbi: 118, avg: '0.308' }, tving: 52605, src: ['kia', 'kim_dy27'] },
   { name: '김택연', team: 'doosan', pos: '투수', pay: 22000, prev: 14000, stats: { g: 55, w: 3, l: 3, sv: 4, hld: 13, ip: '56 2/3', so: 73, era: '2.54' }, tving: 54263, src: ['doosan_kim'] },
   { name: '하영민', team: 'kiwoom', pos: '투수', pay: 21000, stats: { g: 27, w: 8, l: 9, sv: 0, hld: 0, ip: '134', so: 115, era: '4.37' }, tving: 64350, src: ['kiwoom'] },
   { name: '이로운', team: 'ssg', pos: '투수', pay: 20000, prev: 7400, note: 'SSG 재계약 선수 중 최고 인상액이에요.', stats: { g: 50, w: 8, l: 4, sv: 0, hld: 7, ip: '69', so: 66, era: '5.61' }, tving: 53892, src: ['ssg_newsis'] },
