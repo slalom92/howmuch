@@ -27,8 +27,9 @@
  */
 (function () {
   var TRACKING = 'AF1572500'
-  var BANNER_ID = '1058960'
-  var RIGHT_RAIL_ID = '1058977'
+  // 애드센스 심사 기간(2026-12-18~)에는 쿠팡 배너를 모두 끈다. 다시 켤 때: BANNER_ID '1058960', RIGHT_RAIL_ID '1058977'
+  var BANNER_ID = ''
+  var RIGHT_RAIL_ID = ''
   var RAILS_ONLY = true
 
   var NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'

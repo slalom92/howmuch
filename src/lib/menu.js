@@ -35,7 +35,8 @@ export const MENU = [
   { href: CAR, label: '자차 계산기' },
   { href: SUBSCRIPTION, label: '월 구독료 계산기' },
   { href: NJOB, label: '프로N잡러 계산기' },
-  { href: HOT, label: '핫이슈 계산기' },
+  // 애드센스 심사 기간에는 핫이슈 계산기를 메뉴에서 뺀다
+  // { href: HOT, label: '핫이슈 계산기' },
   { href: GUESS, label: '이거 얼마게?' },
   { href: MONEY_TEST, label: '돈 성향 테스트' },
   { href: '/channel/', label: '유튜버별 수익' },
@@ -58,7 +59,7 @@ export const MENU_MINE = [
   { href: WEDDING_GIFT, label: '축의금 계산기', desc: '관계별로 얼마 낼까' },
 ]
 export const MENU_OTHERS = [
-  { href: HOT, label: '핫이슈 계산기' },
+  // { href: HOT, label: '핫이슈 계산기' }, // 애드센스 심사 기간에는 뺀다
   { href: YOUTUBER, label: '유튜버 수익' },
   { href: KBO, label: '프로야구 연봉' },
   { href: GUESS, label: '이거 얼마게? 퀴즈' },

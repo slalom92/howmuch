@@ -11,7 +11,8 @@ import { CreatorIncomeIcon, GiftEnvelopeIcon, BaseballIcon, GolfIcon, HouseIcon,
 
 // badge: 'HOT' 은 직접 적는다. since(공개일, 한국 날짜)가 있으면 공개일 포함 7일 동안 NEW 를 붙인다 (홈 화면 아이콘과 같은 기준)
 export const APPS = [
-  { href: HOT, title: '핫이슈 계산기', short: '핫이슈', sub: '뉴스 속 큰돈, 내 월급으로 몇 달', Icon: HotIcon, since: '2026-12-07' },
+  // 애드센스 심사 기간에는 핫이슈 계산기를 뺀다
+  // { href: HOT, title: '핫이슈 계산기', short: '핫이슈', sub: '뉴스 속 큰돈, 내 월급으로 몇 달', Icon: HotIcon, since: '2026-12-07' },
   { href: NJOB, title: '프로N잡러 계산기', short: 'N잡', sub: '부업으로 한 달·1년에 얼마', Icon: NjobIcon, since: '2026-12-07' },
   { href: GUESS, title: '이거 얼마게?', short: '얼마게', sub: '오늘의 가격 맞히기 퀴즈', Icon: GuessIcon, since: '2026-11-30' },
   { href: MONEY_TEST, title: '돈 성향 테스트', short: '돈 성향', sub: '나는 어떤 돈 유형일까', Icon: MoneyTestIcon, since: '2026-11-30' },
