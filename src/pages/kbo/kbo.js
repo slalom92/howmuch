@@ -62,6 +62,8 @@ export const SOURCES = {
   fa27_jung_kuk: { label: '쿠키뉴스, 정수빈 첫 FA 6년 최대 56억 원·두 번째 FA 잔류 보도 (2026.12.18)', url: 'https://www.kukinews.com/article/view/kuk202612180122' },
   fa27_kimhr: { label: 'SBS(연합뉴스), 키움 김호령 4년 총액 55억 원 FA 계약·2026 연봉 2억 5,000만 원 보도 (2026.12.20)', url: 'https://news.sbs.co.kr/news/endPage.do?news_id=N1008901339' },
   fa27_kimhr_sp: { label: '스포티비뉴스, 김호령 2025년 연봉 8,000만 원→2026년 2억 5,000만 원·보상금 보도 (2026.12.20)', url: 'https://www.spotvnews.co.kr/news/articleView.html?idxno=1025981' },
+  park_dw_22: { label: 'LG트윈스, 박동원 4년 총액 65억 원 FA 계약 발표 (2022.11.21)', url: 'https://lg.co.kr/media/release/25587' },
+  fa27_parkdw: { label: '헤럴드경제, 두산 박동원 4년 최대 50억 원 FA 계약·B등급 보상 보도 (2026.12.21)', url: 'https://biz.heraldcorp.com/article/10976343' },
   kbo_player: { label: 'KBO 선수 정보, 2026 연봉', url: 'https://www.koreabaseball.com/Player/Search.aspx' },
   minimum: { label: '스포츠조선, KBO 최저 연봉 규정 보도', url: 'https://v.daum.net/v/1v6ZnzkPzQ' },
 }
@@ -108,7 +110,7 @@ export const PLAYERS = [
   { name: '노시환', team: 'hanwha', pos: '내야수', pay: 100000, prev: 33000, note: '한화 연봉 재계약 선수 중 최고 인상액(약 203%)이에요. 2026년 2월 한화와 2027~2037년 11년 최대 307억 원(옵션 포함, 계약금·연봉 나눔은 비공개)의 비FA 다년계약을 맺었어요. 시즌 뒤 메이저리그 포스팅에 나섰지만 12월 2일 마감까지 계약하지 못해 이 계약이 그대로 시작돼요.', stats: { g: 127, ab: 505, h: 143, hr: 29, rbi: 96, avg: '0.283' }, tving: 69737, src: ['hanwha', 'noh_ext', 'noh_post'] },
   { name: '구창모', team: 'nc', pos: '투수', pay: 90000, prev: 10000, note: '2026 연봉 인상률 1위(800%)예요.', stats: { g: 29, w: 12, l: 8, sv: 0, hld: 0, ip: '163', so: 133, era: '4.03' }, tving: 65933, src: ['yang'] },
   { name: '홍창기', team: 'lg', pos: '외야수', pay: 52000, prev: 65000, note: '2026년이 FA 직전 시즌이었어요. 시즌 뒤 FA(A등급)로 2026년 12월 KIA와 4년 최대 100억 원(계약금 40억, 연봉 총액 40억, 인센티브 20억)에 계약해, LG에서 10시즌을 뛴 뒤 처음 팀을 옮겨요. 보장 금액은 80억 원이에요.', stats: { g: 128, ab: 415, h: 99, hr: 0, rbi: 33, avg: '0.239' }, tving: 66108, src: ['lg', 'fa27_hong', 'fa27_hong_kh'] },
-  { name: '박동원', team: 'lg', pos: '포수', pay: 50000, prev: 120000, note: 'FA 계약 마지막 해라 연봉이 줄었어요.', stats: { g: 128, ab: 346, h: 78, hr: 14, rbi: 56, avg: '0.225' }, tving: 79365, src: ['lg_osen'] },
+  { name: '박동원', team: 'lg', pos: '포수', pay: 50000, prev: 120000, note: '2022년 11월 LG와 맺은 4년 65억 원(계약금 20억, 연봉 총액 45억) FA 계약의 마지막 해라 연봉이 줄었어요. 시즌 뒤 FA(B등급)로 2026년 12월 두산과 4년 최대 50억 원(계약금 26억, 연봉 총액 12억, 인센티브 12억)에 계약해 LG를 떠나요. 보장 금액은 38억 원이고, 두산은 LG에 2026 연봉의 100%(5억 원)와 선수 1명, 또는 200%(10억 원)를 보상해야 해요.', stats: { g: 128, ab: 346, h: 78, hr: 14, rbi: 56, avg: '0.225' }, tving: 79365, src: ['lg_osen', 'park_dw_22', 'fa27_parkdw'] },
   { name: '문보경', team: 'lg', pos: '내야수', pay: 48000, prev: 41000, stats: { g: 108, ab: 357, h: 92, hr: 10, rbi: 60, avg: '0.258' }, tving: 69102, src: ['lg'] },
   { name: '안우진', team: 'kiwoom', pos: '투수', pay: 48000, prev: 48000, note: '키움 연봉 재계약 선수 중 최고 연봉이에요.', stats: { g: 23, w: 5, l: 8, sv: 0, hld: 0, ip: '112', so: 132, era: '3.54' }, tving: 68341, src: ['kiwoom'] },
   { name: '김진성', team: 'lg', pos: '투수', pay: 45000, prev: 33000, note: 'LG 구단 첫 다년 계약(3년 최대 16억 원)이에요.', stats: { g: 53, w: 6, l: 2, sv: 1, hld: 18, ip: '47 1/3', so: 35, era: '4.94' }, tving: 75867, src: ['lg'] },
