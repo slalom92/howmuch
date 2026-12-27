@@ -31,7 +31,11 @@ export const APPS = [
   { id: 'car', match: (p) => p === '/car/' },
   { id: 'subscription', match: (p) => p === '/subscription/' },
   { id: 'njob', match: (p) => p === '/njob/' },
-  { id: 'hot', match: (p) => p === '/hot/' },
+  { id: 'guess', match: (p) => p === '/guess/' },
+  // 돈 성향 테스트는 결과 페이지(/money-test/fiam/ 등) 조회수도 합친다
+  { id: 'money-test', match: (p) => p.startsWith('/money-test/') },
+  // 애드센스 심사 기간에는 홈에서 핫이슈 아이콘을 뺐으므로 순위에서도 뺀다 (HOT 뱃지 자리를 차지하지 않게)
+  // { id: 'hot', match: (p) => p === '/hot/' },
 ]
 
 // 오류 이유는 응답에도 보여 준다 (키 값은 절대 담지 않는다)
