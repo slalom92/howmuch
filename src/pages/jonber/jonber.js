@@ -34,7 +34,7 @@ export const SOURCES = {
   gas: { label: 'SBS 뉴스(연합뉴스), 오피넷 2026년 12월 넷째 주 전국 휘발유 평균 리터당 1,810.8원 (50L로 계산)', url: 'https://news.sbs.co.kr/news/endPage.do?news_id=N1008910280' },
   gift: { label: '세계일보, 카카오페이 2025 머니리포트 모바일 축의금 평균 10만 6천 원', url: 'https://www.segye.com/newsView/20260131501309' },
   musical: { label: 'NOL 티켓, 뮤지컬 오페라의 유령 40주년 스페셜 시즌 VIP석 19만 원', url: 'https://nol.yanolja.com/ticket/products/26013995' },
-  buffet: { label: 'SBS Biz, 롯데호텔 서울 라세느 성인 저녁 20만 3천 원 (2026년 1월부터, 연말 성수기 요금 별도)', url: 'https://biz.sbs.co.kr/amp/article/20000315306' },
+  buffet: { label: '이투데이, 더그랜드롯데 서울(옛 롯데호텔 서울) 라세느 성인 저녁 20만 3천 원 → 21만 원 (2027년 1월, 연말 성수기 요금 별도)', url: 'https://www.etoday.co.kr/news/view/2667359' },
   airpods: { label: 'YTN, 에어팟 프로 3 국내 판매가 36만 9천 원부터', url: 'https://www.ytn.co.kr/_ln/0134_202509211357056286' },
 }
 
@@ -55,7 +55,7 @@ export const ITEMS = [
   { id: 'gas', name: '휘발유 가득', note: '50L, 전국 평균', price: 90540, src: 'gas', icon: 'fuel' },
   { id: 'gift', name: '결혼식 축의금', note: '모바일 송금 평균', price: 106000, src: 'gift', icon: 'envelope' },
   { id: 'musical', name: '뮤지컬 VIP석', note: '대극장 한 장', price: 190000, src: 'musical', icon: 'masks' },
-  { id: 'buffet', name: '호텔 뷔페', note: '롯데호텔 라세느 저녁', price: 203000, src: 'buffet', icon: 'cloche' },
+  { id: 'buffet', name: '호텔 뷔페', note: '롯데호텔 라세느 저녁', price: 210000, src: 'buffet', icon: 'cloche' },
   { id: 'airpods', name: '에어팟 프로 3', note: '국내 판매가', price: 369000, src: 'airpods', icon: 'earbuds' },
   { id: 'rent', name: '서울 원룸 월세', note: '보증금 1,000만 원 기준', price: 700000, src: 'rent', icon: 'house' },
   { id: 'galaxy', name: '갤럭시 S26 울트라', note: '256GB 출고가', price: 1947000, src: 'galaxy', icon: 'phone' },
